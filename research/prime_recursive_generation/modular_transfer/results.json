@@ -1,0 +1,89 @@
+{
+  "N_min": 1021020,
+  "N_max": 1921918,
+  "count": 450450,
+  "missing": 0,
+  "modular": [
+    {
+      "M": 30,
+      "classes": 15,
+      "admissible_min": 3,
+      "admissible_max": 8,
+      "transferred": 450450,
+      "failed": 0,
+      "success_rate": 1,
+      "half_correlation": 0.9982193678945657,
+      "first_failure": null,
+      "density_groups": [
+        {
+          "admissible": 3,
+          "classes": 8,
+          "mean_gap_rounded": 206.593
+        },
+        {
+          "admissible": 4,
+          "classes": 2,
+          "mean_gap_rounded": 177.563
+        },
+        {
+          "admissible": 6,
+          "classes": 4,
+          "mean_gap_rounded": 119.104
+        },
+        {
+          "admissible": 8,
+          "classes": 1,
+          "mean_gap_rounded": 87.927
+        }
+      ]
+    },
+    {
+      "M": 210,
+      "classes": 105,
+      "admissible_min": 15,
+      "admissible_max": 48,
+      "transferred": 450450,
+      "failed": 0,
+      "success_rate": 1,
+      "half_correlation": 0.9923921955083802,
+      "first_failure": null
+    },
+    {
+      "M": 2310,
+      "classes": 1155,
+      "admissible_min": 135,
+      "admissible_max": 480,
+      "transferred": 450450,
+      "failed": 0,
+      "success_rate": 1,
+      "half_correlation": 0.9268458323738726,
+      "first_failure": null
+    },
+    {
+      "M": 30030,
+      "classes": 15015,
+      "admissible_min": 1485,
+      "admissible_max": 5760,
+      "transferred": 449896,
+      "failed": 554,
+      "success_rate": 0.9987701187701188,
+      "half_correlation": 0.4679034782228963,
+      "first_failure": [
+        1022624,
+        31634,
+        15817,
+        15817,
+        511297,
+        511327
+      ]
+    }
+  ],
+  "pure_period_variance": {
+    "6": 0.04575623977968446,
+    "10": 0.003788534027505509,
+    "14": 0.0004980132393411332,
+    "22": 0.000018174422336758172,
+    "26": 0.000025261508518818807
+  },
+  "provenance": "Transcribed from previous turn's actual execution output; density group means rounded to 3 decimals. Run experiment.py for full precision."
+}
