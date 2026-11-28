@@ -1,0 +1,1 @@
+[{"q": 5, "m": 3200, "nb": 1000, "median_abs_rel_dev": 0.0575, "max_abs_rel_dev": 0.2645, "median_abs_z": 0.706, "max_abs_z": 3.084}, {"q": 7, "m": 3200, "nb": 858, "median_abs_rel_dev": 0.0392, "max_abs_rel_dev": 0.2563, "median_abs_z": 0.318, "max_abs_z": 2.433}]
