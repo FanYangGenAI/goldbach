@@ -1,0 +1,2 @@
+{"scale": "small", "families": 15, "mean_Djoint_x_at": 4.586, "median": 1.243, "mean_at": 72.8, "mean_q": 6.6, "signed_mean": -1.747, "frac_negative": 0.667}
+{"scale": "big", "families": 10, "mean_Djoint_x_at": 3.858, "median": 1.372, "mean_at": 219.2, "mean_q": 10.8, "signed_mean": -2.776, "frac_negative": 0.5}
