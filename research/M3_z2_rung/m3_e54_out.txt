@@ -1,0 +1,3 @@
+{"251": {"S": 2000, "steps": 8161, "H0_viol": 0, "mean_D_minus_H": -0.0371, "first_half": -0.185, "second_half": 0.0831, "trend": 0.2681, "coprime_steps": 0.0218, "noncoprime_steps": -0.3369, "frac_noncoprime": 0.1642, "max": 8.618}}
+{"1021": {"S": 2000, "steps": 10639, "H0_viol": 0, "mean_D_minus_H": -0.0498, "first_half": -0.1611, "second_half": 0.0426, "trend": 0.2037, "coprime_steps": 0.0176, "noncoprime_steps": -0.3672, "frac_noncoprime": 0.1752, "max": 9.666}}
+{"4093": {"S": 2000, "steps": 12922, "H0_viol": 0, "mean_D_minus_H": -0.0723, "first_half": -0.1577, "second_half": 0.0007, "trend": 0.1584, "coprime_steps": -0.006, "noncoprime_steps": -0.3545, "frac_noncoprime": 0.1904, "max": 9.67}}

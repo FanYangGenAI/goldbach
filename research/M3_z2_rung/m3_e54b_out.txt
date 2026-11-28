@@ -1,0 +1,3 @@
+{"251": {"spines": 944, "positions": 3946, "eps_bad": 0, "relaxed2_bad": 944, "red_bad": 0, "red_bad_coprime": 0, "slow": 1774, "c0_bad": 0}}
+{"1021": {"spines": 981, "positions": 5322, "eps_bad": 0, "relaxed2_bad": 981, "red_bad": 0, "red_bad_coprime": 0, "slow": 2314, "c0_bad": 0}}
+{"4093": {"spines": 998, "positions": 6476, "eps_bad": 0, "relaxed2_bad": 998, "red_bad": 0, "red_bad_coprime": 0, "slow": 2737, "c0_bad": 0}}

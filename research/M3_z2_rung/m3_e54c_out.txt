@@ -1,0 +1,3 @@
+{"251": {"steps": 4673, "big_hits_per_step": 0.2061, "big_count_per_step": 2.24, "lemmaH_scale_per_step": 0.8365, "small_dev_per_step": 0.0029, "small_count_per_step": 0.362}}
+{"1021": {"steps": 6436, "big_hits_per_step": 0.1782, "big_count_per_step": 2.736, "lemmaH_scale_per_step": 0.7684, "small_dev_per_step": -0.0063, "small_count_per_step": 0.688}}
+{"4093": {"steps": 8134, "big_hits_per_step": 0.1625, "big_count_per_step": 3.301, "lemmaH_scale_per_step": 0.7012, "small_dev_per_step": -0.0002, "small_count_per_step": 1.089}}
