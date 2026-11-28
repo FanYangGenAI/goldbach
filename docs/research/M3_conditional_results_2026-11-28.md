@@ -56,7 +56,7 @@
 
 以上全部是 Corrádi–Kátai / Shusterman 问题（哥德巴赫在 Liouville 函数上的类比）的有条件定量结果，**不是哥德巴赫猜想本身**。有条件的部分在条件被证明之前不构成定理。
 
-## F. 定理 Q⁺ 剩余工作的清单（2026-11-28 12:48；对应 RESULTS 第 71–73 节）
+## F. 定理 Q⁺ 剩余工作的清单（2026-11-28 12:47；对应 RESULTS 第 71–73 节）
 
 定理 Q⁺（GRH 下 |L| ≤ N − N·exp(−C·loglog N·logloglog N)）需要引理 R′：E_实际 Σ_t Ω(gcd(M_t(M_t + 1), P_t)) ≤ C·log p·loglog p。现状如下（数值证据不算证明）：
 
