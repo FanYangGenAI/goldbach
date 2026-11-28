@@ -1,0 +1,1 @@
+{"families": 16, "mean_real_x_at": 0.0874, "mean_placebo_x_at": 0.1234, "ratio": 0.709, "mean_n": 12.1, "H1": true}
