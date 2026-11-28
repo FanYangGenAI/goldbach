@@ -1,0 +1,1 @@
+{"checks": 11523, "viol": 0, "nonminimal": 2486, "nonminimal_on_fast_steps": 0}

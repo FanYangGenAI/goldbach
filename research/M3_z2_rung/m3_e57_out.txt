@@ -1,0 +1,1 @@
+{"families": 20, "congruence_checks": 96702, "congruence_viol": 0, "B": {"B_inner": 1.077, "B_j2": 0.6548, "B_j1": 0.8399, "B_j0": 0.6822, "B_head": 0.516, "B_all": 2.8355, "DR": 0.7523}, "H1_j2_largest": false, "H2": false}
