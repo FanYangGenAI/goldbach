@@ -1,0 +1,1 @@
+{"res": {"1021": {"steps": 6561, "big_hits_over_2q": 1.075, "small_dev_per_step": 0.0001}, "4093": {"steps": 8199, "big_hits_over_2q": 1.076, "small_dev_per_step": -0.004}}, "H1": true, "H2": true}
