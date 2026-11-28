@@ -1,0 +1,1 @@
+{"families": 25, "mean_Db_x_at": 0.39, "mean_Djoint_x_at": 0.428, "ratio": 1.098, "pure_noise_ratio": 0.421, "Djoint_q90": 1.077}

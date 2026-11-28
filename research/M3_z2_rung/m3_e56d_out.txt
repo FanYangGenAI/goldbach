@@ -1,0 +1,1 @@
+{"brute_checks": 380, "brute_mismatch": 0, "seqs": 60, "mean_abs_dred_x_at": 0.752, "mean_abs_dfull_x_at": 2.288, "mean_frac_minimal_given_reduced": 0.26}
