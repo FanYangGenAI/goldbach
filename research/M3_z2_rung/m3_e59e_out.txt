@@ -1,0 +1,1 @@
+{"checks": 26702, "viol": 0, "nondegenerate_cases": 348, "survival_ratio_median": 1.0}
