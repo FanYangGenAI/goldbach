@@ -12,31 +12,35 @@ def stats(a, q):
         nr += 1; hr += hit
         if red: nrd += 1; hrd += hit
     return hr / nr, (hrd / nrd if nrd else None), nrd / nr
-rng = random.Random(5459); fams = []; single = []
-tries = 0
-while len(fams) < 30 and tries < 3000:
-    tries += 1
-    t = rng.randint(4, 6); ell = rng.randint(1, t - 2); j = t - 2 - ell
-    a = gen_seq(rng, t)
-    if a[t] < 8: continue
-    qs = [q for q in prime_factors(a[j]) if all(a[i] % q for i in range(j + 1, t + 1))]
-    if not qs: continue
-    q = rng.choice(qs); m = a[j + 3]
-    W = [b for b in range(m + 1, a[j + 1]) if math.gcd(b, a[j + 1] * m * q) == 1]
-    if len(W) < 6: continue
-    W = rng.sample(W, min(25, len(W)))
-    ds = []; fr = []
-    for b in W:
-        ab = list(a); ab[j + 2] = b
-        pr, pd, f = stats(ab, q)
-        if pd is None: continue
-        ds.append(pd - pr); fr.append(f); single.append(abs(pd - pr) * a[t])
-    if not ds: continue
-    fams.append(dict(ell=ell, q=q, a_t=a[t], nb=len(ds), mean_delta=round(sum(ds) / len(ds), 5),
-                     mean_abs_delta_x_at=round(sum(abs(d) for d in ds) / len(ds) * a[t], 3),
-                     max_abs_delta_x_at=round(max(abs(d) for d in ds) * a[t], 3), mean_reduced_frac=round(sum(fr) / len(fr), 3)))
-single.sort()
-print(json.dumps(dict(families=len(fams), mean_delta_over_fams=round(sum(f['mean_delta'] for f in fams) / len(fams), 5),
-                      max_abs_mean_delta_x_at=round(max(abs(f['mean_delta']) * f['a_t'] for f in fams), 3),
-                      single_absdelta_x_at_median=round(single[len(single) // 2], 3), single_q90=round(single[int(.9 * len(single))], 3),
-                      single_max=round(single[-1], 3), detail=fams)))
+def main():
+    rng = random.Random(5459); fams = []; single = []
+    tries = 0
+    while len(fams) < 30 and tries < 3000:
+        tries += 1
+        t = rng.randint(4, 6); ell = rng.randint(1, t - 2); j = t - 2 - ell
+        a = gen_seq(rng, t)
+        if a[t] < 8: continue
+        qs = [q for q in prime_factors(a[j]) if all(a[i] % q for i in range(j + 1, t + 1))]
+        if not qs: continue
+        q = rng.choice(qs); m = a[j + 3]
+        W = [b for b in range(m + 1, a[j + 1]) if math.gcd(b, a[j + 1] * m * q) == 1]
+        if len(W) < 6: continue
+        W = rng.sample(W, min(25, len(W)))
+        ds = []; fr = []
+        for b in W:
+            ab = list(a); ab[j + 2] = b
+            pr, pd, f = stats(ab, q)
+            if pd is None: continue
+            ds.append(pd - pr); fr.append(f); single.append(abs(pd - pr) * a[t])
+        if not ds: continue
+        fams.append(dict(ell=ell, q=q, a_t=a[t], nb=len(ds), mean_delta=round(sum(ds) / len(ds), 5),
+                         mean_abs_delta_x_at=round(sum(abs(d) for d in ds) / len(ds) * a[t], 3),
+                         max_abs_delta_x_at=round(max(abs(d) for d in ds) * a[t], 3), mean_reduced_frac=round(sum(fr) / len(fr), 3)))
+    single.sort()
+    print(json.dumps(dict(families=len(fams), mean_delta_over_fams=round(sum(f['mean_delta'] for f in fams) / len(fams), 5),
+                          max_abs_mean_delta_x_at=round(max(abs(f['mean_delta']) * f['a_t'] for f in fams), 3),
+                          single_absdelta_x_at_median=round(single[len(single) // 2], 3), single_q90=round(single[int(.9 * len(single))], 3),
+                          single_max=round(single[-1], 3), detail=fams)))
+
+if __name__ == '__main__':
+    main()

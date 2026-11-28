@@ -1,0 +1,1 @@
+{"general": {"n": 40, "mean": 0.1873, "median": 0.0745, "q90": 0.6138, "max": 1.1805}, "coincidence": {"n": 40, "mean": 0.2622, "median": 0.1621, "q90": 0.6759, "max": 1.4059}, "ratio_of_means": 1.4, "H1_ratio_ge_2": false, "H2_general_q90_le_1p5": true}
