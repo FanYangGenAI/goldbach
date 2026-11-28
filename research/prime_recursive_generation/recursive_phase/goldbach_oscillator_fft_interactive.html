@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Goldbach 振子与傅里叶频谱交互实验</title>
+<style>
+  body { font-family: Arial, "Microsoft YaHei", sans-serif; margin: 20px; color: #222; background: #fafafa; }
+  h1 { margin: 0 0 6px 0; font-size: 28px; }
+  .sub { color: #555; margin-bottom: 18px; }
+  .panel { background: white; border: 1px solid #ddd; border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);}
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(180px, 1fr)); gap: 12px; }
+  label { font-size: 14px; color: #444; display: block; margin-bottom: 4px; }
+  input[type="number"], input[type="text"], textarea, select {
+    width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 14px;
+  }
+  textarea { min-height: 54px; resize: vertical; }
+  button {
+    padding: 9px 14px; border: 1px solid #aaa; border-radius: 8px; background: #fff; cursor: pointer; margin-right: 8px; margin-top: 8px;
+  }
+  button.primary { background: #2f8f75; color: white; border-color: #2f8f75; }
+  button:hover { filter: brightness(0.98); }
+  .small { font-size: 12px; color: #666; margin-top: 6px; }
+  .rowwrap { overflow-x: auto; }
+  .logic-row {
+    display: grid; grid-template-columns: 70px 1fr; gap: 8px; align-items: center; margin: 8px 0;
+  }
+  .logic-label { font-weight: bold; font-size: 18px; }
+  .cells { display: flex; gap: 3px; flex-wrap: nowrap; min-height: 52px; align-items: flex-end; }
+  .cell {
+    width: 16px; height: 42px; background: #ebebeb; border: 1px solid #e0e0e0; border-radius: 3px; flex: 0 0 auto;
+  }
+  .cell.on { background: #39a37f; border-color: #39a37f; }
+  .axis { display: flex; gap: 3px; margin-left: 78px; }
+  .tick { width: 16px; text-align: center; font-size: 10px; color: #666; flex: 0 0 auto; }
+  .summary { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .badge { display: inline-block; padding: 6px 10px; border-radius: 999px; background: #f2f4f5; font-size: 14px; }
+  .green { color: #116e53; font-weight: 700; }
+  .section-title { font-size: 20px; font-weight: 700; margin-bottom: 10px; }
+  .twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  canvas { width: 100%; height: 280px; background: white; border: 1px solid #ddd; border-radius: 8px; }
+  .osc-list {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;
+  }
+  .osc-chip {
+    padding: 6px 10px; border-radius: 999px; background: #f3f3f3; border: 1px solid #ddd; font-size: 14px;
+  }
+  .warn { color: #8a5a00; background: #fff5db; padding: 8px 10px; border-radius: 8px; border: 1px solid #f2dd96; margin-top: 10px;}
+  .mono { font-family: Consolas, Menlo, monospace; }
+</style>
+</head>
+<body>
+  <h1>哥德巴赫振子与傅里叶频谱交互实验</h1>
+  <div class="sub">
+    自由选择偶数 <span class="mono">N</span> 和振子集合，观察候选位置、最大的幸存者，以及对应的傅里叶频谱。
+  </div>
+
+  <div class="panel">
+    <div class="section-title">1）参数设置</div>
+    <div class="grid">
+      <div>
+        <label>偶数 N</label>
+        <input type="number" id="N" value="100" min="4" step="2" />
+      </div>
+      <div>
+        <label>观察模式</label>
+        <select id="mode">
+          <option value="window">只看 N/2 附近窗口</option>
+          <option value="full">看完整候选区间</option>
+        </select>
+      </div>
+      <div>
+        <label>窗口宽度（只在窗口模式生效）</label>
+        <input type="number" id="windowWidth" value="80" min="10" max="3000" step="2" />
+      </div>
+      <div>
+        <label>显示的振子上限（仅生成复选框）</label>
+        <input type="number" id="displayPrimeMax" value="97" min="2" max="10000" step="1" />
+      </div>
+    </div>
+
+    <div style="margin-top:12px;">
+      <label>手动指定振子（逗号分隔；可与复选框同步）</label>
+      <input type="text" id="manualPrimes" value="2,3,5,7" />
+      <div class="small">这里输入的是你希望启用的振子集合，例如：<span class="mono">2,3,5,7,11,13</span></div>
+    </div>
+
+    <div style="margin-top:8px;">
+      <button id="btnRefreshPrimes">刷新可选振子</button>
+      <button id="btn237" >快捷：2,3,5,7</button>
+      <button id="btnAllDisplayed">全选已显示振子</button>
+      <button id="btnClear">清空振子</button>
+      <button class="primary" id="btnApply">更新图像</button>
+    </div>
+
+    <div id="primeCheckboxes" class="osc-list"></div>
+    <div id="warningBox" class="warn" style="display:none;"></div>
+  </div>
+
+  <div class="panel">
+    <div class="section-title">2）振子筛选可视化</div>
+    <div class="rowwrap" id="logicRows"></div>
+    <div class="summary">
+      <span class="badge">候选总数：<span id="candidateCount" class="green">-</span></span>
+      <span class="badge">幸存位置数：<span id="survivorCount" class="green">-</span></span>
+      <span class="badge">最大幸存 p：<span id="maxP" class="green">-</span></span>
+      <span class="badge">对应 q = N-p：<span id="maxQ" class="green">-</span></span>
+      <span class="badge">若 p 为最终真实值，则 M₁ = p+1：<span id="nextM" class="green">-</span></span>
+    </div>
+    <div style="margin-top:10px;">
+      <span class="green">幸存位置：</span>
+      <span id="survivorList" class="mono"></span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="section-title">3）傅里叶频谱</div>
+    <div class="twocol">
+      <div>
+        <div class="small" style="margin-bottom:6px;">原始 0/1 信号：F(p)</div>
+        <canvas id="signalCanvas" width="640" height="280"></canvas>
+      </div>
+      <div>
+        <div class="small" style="margin-bottom:6px;">离散傅里叶频谱：|FFT|</div>
+        <canvas id="fftCanvas" width="640" height="280"></canvas>
+      </div>
+    </div>
+    <div style="margin-top:12px;">
+      <div class="small">最强的几个非零频率模式：</div>
+      <div id="topModes" class="mono"></div>
+    </div>
+  </div>
+
+<script>
+function sieve(n){
+  const isPrime = Array(n+1).fill(true);
+  isPrime[0]=isPrime[1]=false;
+  for(let i=2;i*i<=n;i++){
+    if(isPrime[i]){
+      for(let j=i*i;j<=n;j+=i) isPrime[j]=false;
+    }
+  }
+  const res=[];
+  for(let i=2;i<=n;i++) if(isPrime[i]) res.push(i);
+  return res;
+}
+
+function uniqueSorted(nums){
+  const s = [...new Set(nums.filter(x => Number.isFinite(x) && x>=2).map(x => Math.floor(x)))];
+  s.sort((a,b)=>a-b);
+  return s;
+}
+
+function parseManualPrimeList(){
+  const raw = document.getElementById("manualPrimes").value.trim();
+  if(!raw) return [];
+  const arr = raw.split(/[\s,，;；]+/).map(x => Number(x)).filter(x => Number.isFinite(x));
+  return uniqueSorted(arr);
+}
+
+function renderPrimeCheckboxes() {
+  const N = Number(document.getElementById("N").value);
+  const displayPrimeMax = Number(document.getElementById("displayPrimeMax").value);
+  const lim = Math.min(displayPrimeMax, Math.max(2, Math.floor(Math.sqrt(N))));
+  const primes = sieve(lim);
+  const selected = new Set(parseManualPrimeList());
+  const box = document.getElementById("primeCheckboxes");
+  box.innerHTML = "";
+  primes.forEach(p => {
+    const label = document.createElement("label");
+    label.className = "osc-chip";
+    label.innerHTML = `<input type="checkbox" class="primebox" value="${p}" ${selected.has(p) ? "checked" : ""}> ${p}`;
+    box.appendChild(label);
+  });
+}
+
+function syncManualFromCheckboxes(){
+  const vals = [...document.querySelectorAll(".primebox:checked")].map(x=>Number(x.value));
+  document.getElementById("manualPrimes").value = uniqueSorted(vals).join(",");
+}
+
+function syncCheckboxesFromManual(){
+  const selected = new Set(parseManualPrimeList());
+  document.querySelectorAll(".primebox").forEach(cb => {
+    cb.checked = selected.has(Number(cb.value));
+  });
+}
+
+function passOscillator(p, N, r){
+  const q = N - p;
+  const pBlocked = (p % r === 0) && (p !== r);
+  const qBlocked = (q % r === 0) && (q !== r);
+  return !(pBlocked || qBlocked);
+}
+
+function getCandidatePs(){
+  const N = Number(document.getElementById("N").value);
+  const half = Math.floor(N/2);
+  const mode = document.getElementById("mode").value;
+  let left = 3;
+  let right = half - 1;
+
+  if(mode === "window"){
+    const width = Number(document.getElementById("windowWidth").value);
+    left = Math.max(3, half - width);
+    if(left % 2 === 0) left += 1;
+    right = half - 1;
+  }
+
+  const pList = [];
+  for(let p=left; p<=right; p+=2) pList.push(p);
+  return { N, half, left, right, pList };
+}
+
+function buildRows(primes, pList, N){
+  const host = document.getElementById("logicRows");
+  host.innerHTML = "";
+
+  function addRow(label, values){
+    const row = document.createElement("div");
+    row.className = "logic-row";
+
+    const lab = document.createElement("div");
+    lab.className = "logic-label";
+    lab.textContent = label;
+    row.appendChild(lab);
+
+    const right = document.createElement("div");
+    const cells = document.createElement("div");
+    cells.className = "cells";
+
+    values.forEach(v => {
+      const c = document.createElement("div");
+      c.className = "cell" + (v ? " on" : "");
+      cells.appendChild(c);
+    });
+
+    right.appendChild(cells);
+    row.appendChild(right);
+    host.appendChild(row);
+  }
+
+  const perPrime = [];
+  primes.forEach(r => {
+    perPrime.push({
+      r,
+      mask: pList.map(p => passOscillator(p, N, r))
+    });
+  });
+
+  perPrime.forEach(obj => addRow("G" + obj.r, obj.mask));
+
+  const F = pList.map(p => primes.every(r => passOscillator(p, N, r)));
+  const divider = document.createElement("div");
+  divider.style.height = "1px";
+  divider.style.background = "#ddd";
+  divider.style.margin = "14px 0";
+  host.appendChild(divider);
+
+  addRow("F", F);
+
+  const axis = document.createElement("div");
+  axis.className = "axis";
+  const len = pList.length;
+  const step = Math.max(1, Math.floor(len / 12));
+  pList.forEach((p, idx) => {
+    const tick = document.createElement("div");
+    tick.className = "tick";
+    tick.textContent = (idx % step === 0 || idx===len-1) ? String(p) : "";
+    axis.appendChild(tick);
+  });
+  host.appendChild(axis);
+
+  return F;
+}
+
+function drawSignal(canvas, signal, pList){
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle = "white";
+  ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle = "#ccc";
+  ctx.strokeRect(0,0,W,H);
+
+  const margin = {l: 36, r: 10, t: 10, b: 26};
+  const plotW = W - margin.l - margin.r;
+  const plotH = H - margin.t - margin.b;
+
+  ctx.strokeStyle = "#ddd";
+  ctx.beginPath();
+  ctx.moveTo(margin.l, margin.t + plotH);
+  ctx.lineTo(margin.l + plotW, margin.t + plotH);
+  ctx.stroke();
+
+  const n = signal.length;
+  const barW = Math.max(1, plotW / n);
+  for(let i=0;i<n;i++){
+    const x = margin.l + i*barW;
+    const y = margin.t + plotH - signal[i]*plotH;
+    ctx.fillStyle = signal[i] ? "#39a37f" : "#e9e9e9";
+    ctx.fillRect(x, y, Math.max(1, barW-1), signal[i]*plotH);
+  }
+
+  ctx.fillStyle = "#444";
+  ctx.font = "12px Arial";
+  ctx.fillText("0", 12, margin.t + plotH + 4);
+  ctx.fillText("1", 12, margin.t + 12);
+  ctx.fillText(String(pList[0]), margin.l, H-8);
+  ctx.fillText(String(pList[pList.length-1]), W-45, H-8);
+}
+
+function naiveRFFT(signal){
+  const n = signal.length;
+  const half = Math.floor(n/2);
+  const mags = [];
+  for(let k=0;k<=half;k++){
+    let re = 0, im = 0;
+    for(let t=0;t<n;t++){
+      const ang = -2*Math.PI*k*t/n;
+      re += signal[t] * Math.cos(ang);
+      im += signal[t] * Math.sin(ang);
+    }
+    mags.push(Math.hypot(re, im));
+  }
+  return mags;
+}
+
+function drawSpectrum(canvas, mags){
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle = "white";
+  ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle = "#ccc";
+  ctx.strokeRect(0,0,W,H);
+
+  const margin = {l: 36, r: 10, t: 10, b: 26};
+  const plotW = W - margin.l - margin.r;
+  const plotH = H - margin.t - margin.b;
+
+  const maxVal = Math.max(...mags, 1e-9);
+  const n = mags.length;
+  const barW = Math.max(1, plotW / n);
+
+  ctx.strokeStyle = "#ddd";
+  ctx.beginPath();
+  ctx.moveTo(margin.l, margin.t + plotH);
+  ctx.lineTo(margin.l + plotW, margin.t + plotH);
+  ctx.stroke();
+
+  for(let i=0;i<n;i++){
+    const x = margin.l + i*barW;
+    const h = (mags[i]/maxVal) * plotH;
+    const y = margin.t + plotH - h;
+    ctx.fillStyle = i === 0 ? "#4c86d9" : "#a26bd3";
+    ctx.fillRect(x, y, Math.max(1, barW-1), h);
+  }
+
+  ctx.fillStyle = "#444";
+  ctx.font = "12px Arial";
+  ctx.fillText("0", 12, margin.t + plotH + 4);
+  ctx.fillText(maxVal.toFixed(1), 4, margin.t + 12);
+  ctx.fillText("0", margin.l, H-8);
+  ctx.fillText(String(n-1), W-30, H-8);
+}
+
+function updateWarning(msg){
+  const box = document.getElementById("warningBox");
+  if(msg){
+    box.style.display = "block";
+    box.textContent = msg;
+  }else{
+    box.style.display = "none";
+    box.textContent = "";
+  }
+}
+
+function updateAll() {
+  const N = Number(document.getElementById("N").value);
+  if(!Number.isFinite(N) || N < 4 || N % 2 !== 0){
+    updateWarning("N 必须是大于等于 4 的偶数。");
+    return;
+  }
+
+  syncCheckboxesFromManual();
+  const primes = parseManualPrimeList();
+
+  const {pList, left, right} = getCandidatePs();
+  if(pList.length > 4096){
+    updateWarning("当前候选点太多，浏览器会变慢。请减小窗口宽度，或改成窗口模式。");
+  } else {
+    updateWarning("");
+  }
+
+  const Fbool = buildRows(primes, pList, N);
+  const signal = Fbool.map(x => x ? 1 : 0);
+  const survivors = pList.filter((p, i) => signal[i] === 1);
+
+  document.getElementById("candidateCount").textContent = pList.length;
+  document.getElementById("survivorCount").textContent = survivors.length;
+  document.getElementById("maxP").textContent = survivors.length ? survivors[survivors.length - 1] : "-";
+  document.getElementById("maxQ").textContent = survivors.length ? (N - survivors[survivors.length - 1]) : "-";
+  document.getElementById("nextM").textContent = survivors.length ? (survivors[survivors.length - 1] + 1) : "-";
+
+  const survivorList = survivors.length <= 100
+    ? survivors.join(", ")
+    : survivors.slice(0,50).join(", ") + " ... " + survivors.slice(-50).join(", ");
+  document.getElementById("survivorList").textContent = survivorList || "(空)";
+
+  drawSignal(document.getElementById("signalCanvas"), signal, pList);
+  const mags = naiveRFFT(signal);
+  drawSpectrum(document.getElementById("fftCanvas"), mags);
+
+  const top = [];
+  for(let i=1; i<mags.length; i++) top.push([i, mags[i]]);
+  top.sort((a,b) => b[1] - a[1] || a[0] - b[0]);
+  const topModes = top.slice(0,8).map(x => `${x[0]}:${x[1].toFixed(2)}`).join("    ");
+  document.getElementById("topModes").textContent = topModes || "(无)";
+}
+
+document.getElementById("btnRefreshPrimes").addEventListener("click", () => {
+  renderPrimeCheckboxes();
+  document.querySelectorAll(".primebox").forEach(cb => {
+    cb.addEventListener("change", syncManualFromCheckboxes);
+  });
+});
+document.getElementById("btn237").addEventListener("click", () => {
+  document.getElementById("manualPrimes").value = "2,3,5,7";
+  syncCheckboxesFromManual();
+});
+document.getElementById("btnAllDisplayed").addEventListener("click", () => {
+  const vals = [...document.querySelectorAll(".primebox")].map(x => Number(x.value));
+  document.getElementById("manualPrimes").value = uniqueSorted(vals).join(",");
+  syncCheckboxesFromManual();
+});
+document.getElementById("btnClear").addEventListener("click", () => {
+  document.getElementById("manualPrimes").value = "";
+  syncCheckboxesFromManual();
+});
+document.getElementById("btnApply").addEventListener("click", updateAll);
+document.getElementById("manualPrimes").addEventListener("change", syncCheckboxesFromManual);
+
+renderPrimeCheckboxes();
+document.querySelectorAll(".primebox").forEach(cb => {
+  cb.addEventListener("change", syncManualFromCheckboxes);
+});
+updateAll();
+</script>
+</body>
+</html>
