@@ -1,0 +1,19 @@
+# Round 02 — C8 graph geometry and limits of local coupling
+Status: proved structural results, not a Goldbach proof.
+
+## 1. Exact degeneracy of nearest-neighbor graph
+For even N>=6, after sieve prime 2 the surviving coordinates U are precisely odd integers 3,...,N-3 (2 cannot pair with another prime 2 unless N=4). All are interior vertices of I_N={2,...,N-2}. On the unit-weight nearest-neighbor path, no two surviving vertices are adjacent. Thus for every later stage, L_UU=2I, Q_UU=(alpha+2)I, conditional covariance P_UU=(alpha+2)^(-1)I and conditional mean c_U=alpha/(alpha+2) times ones. This follows directly from the Schur complement identity in Round 01. Therefore the proposed nearest-neighbor C8 graph loses ALL off-diagonal conditional correlations immediately after the parity sieve. No tuning of alpha changes this. The compact-bump derivative energy is exactly C_phi (alpha/(alpha+2))^2 |U|. This is a stronger negative result than the rank identity for this graph.
+
+## 2. Modular restriction on finite-range graphs
+For N even with 3 not dividing N, after primes 2 and 3, every surviving j except possibly j=3 or N-3 belongs to a single residue class modulo 6: oddness fixes the residue modulo 2 and two distinct forbidden residues modulo 3 leave exactly one. Consequently, for any graph whose edges have integer displacement of magnitude at most 5, there are no edges between two nonexceptional surviving vertices. All remaining off-diagonal precision entries involve the at most two exceptional vertices. For bounded-range graph, only a bounded number of vertices can participate in any remaining edges (at most 22 including the exceptional vertices for range 5). Later deletions cannot restore those edges. For arbitrary N, parity alone kills every odd-displacement edge. This rules out relying on fixed short-range couplings to retain extensive correlations uniformly in N. It does not rule out long-range or residue-adaptive graphs.
+
+## 3. Spectral trace bounds for any graph
+Let maximum weighted degree be Delta, Q=alpha I+L. For any U, alpha I <= Q_UU <= (alpha+2Delta)I by the Laplacian quadratic form bound. Thus
+|U|/(alpha+2Delta) <= tr(P_UU) <= |U|/alpha.
+Moreover the conditional mean satisfies alpha/(alpha+Delta) <= c_i <= 1 for every surviving i, as in Round 01. Both bounds are conditional and collapse to zero when U is empty. A uniform upper bound on trace loss smaller than initial trace would require additional arithmetic information. Graph degree or spectral positivity alone cannot establish it.
+
+## 4. Executed discrete checks
+A Python enumeration in this round used exact integer divisibility with self-prime exceptions and primes through isqrt(N-2). Final ordered counts for N=20,30,100,1000,10000 were 4,6,12,56,254. The largest one-step deletion fractions were respectively 9/17 (p=2),14/27 (p=2),30/48 (p=3),330/498 (p=3),3330/4998 (p=3). These five examples are exploratory, not a uniform bound. The path degeneracy and spectral bounds above are analytic proofs, not conclusions inferred from these examples.
+
+## 5. Next direction and limitations
+Reject nearest-neighbor graph as a candidate for new arithmetic correlation. A modular graph with longer edges is a candidate only if it yields a provable bound on the number of surviving vertices in the actual finite interval. For example, a graph whose displacements are multiples of an early primorial can preserve early-stage residue classes, but that displacement grows quickly and can exceed the interval length. CRT over a full period is insufficient. Prioritize a finite-interval residue discrepancy bound or a multiscale graph with an independently justified arithmetic inequality. No such inequality reaching sqrt(N-2) has been established. The graph selection and five numerical examples are assistant-selected exploratory choices.
