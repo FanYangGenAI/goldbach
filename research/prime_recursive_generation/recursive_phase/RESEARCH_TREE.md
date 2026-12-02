@@ -1,8 +1,8 @@
-# Goldbach Research Tree — v1.29
+# Goldbach Research Tree — v1.30
 
 - 更新日期：2026-12-02
 - 状态：用户已确认层级编码方案；本文件为当前递归/振子研究主线的长期导航入口。
-- 当前焦点：**R.2.5.8.4.6 — 空间依赖的傅里叶谱矩阵**
+- 当前焦点：**R.2.5.8.4.6.5 — 多振子联合频率空间证书**
 - 根目标：**R — 证明强哥德巴赫猜想**
 - 基线：93731e39827479a03b6575939f87083f74e1c605
 - 范围：覆盖当前递归、振子、傅里叶及相关搁置路线。更早期的圆法、二点关联、量子/群模型等历史研究尚未完整审计纳入；不得将本树理解为整个仓库的历史成果清单。
@@ -144,7 +144,12 @@ R 证明强哥德巴赫猜想 [OPEN]
                             ├── R.2.5.8.4.5.5.4.1 精确整数容斥滤波 [PROVED]
                             ├── R.2.5.8.4.5.5.4.2 精确整数审计 [EXPERIMENT]
                             └── R.2.5.8.4.5.5.4.3 条件性连续次数上界 [PROVED]
-                └── R.2.5.8.4.6 空间依赖的傅里叶谱矩阵 [OPEN, ACTIVE]
+                └── R.2.5.8.4.6 空间依赖的傅里叶谱矩阵 [OPEN]
+                    ├── R.2.5.8.4.6.1 空间Rayleigh矩阵与半正定累加 [PROVED]
+                    ├── R.2.5.8.4.6.2 有限区间低带宽网格基障碍 [PROVED]
+                    ├── R.2.5.8.4.6.3 小素数单体谐波空间障碍 [PROVED]
+                    ├── R.2.5.8.4.6.4 空间谱矩阵数值审计 [EXPERIMENT]
+                    └── R.2.5.8.4.6.5 多振子联合频率空间证书 [OPEN, ACTIVE]
     └── R.2.6 低阶联合分布的非空性证书 [OPEN, PARKED]
         ├── R.2.6.1 精确低阶联合边缘推出共同幸存的抽象命题 [REFUTED]
         └── R.2.6.2 反模型阶数可增长至 c log log z [PROVED]
@@ -190,6 +195,7 @@ R.1 与 R.2 是根目标下的兄弟研究方向：振子存在性证明不依�
 | SUBLEVEL | [EXPONENTIAL_OSCILLATOR_SUBLEVEL_GEOMETRY.md](EXPONENTIAL_OSCILLATOR_SUBLEVEL_GEOMETRY.md) | 1258ffb |
 | POLYFILTER | [EXPONENTIAL_OSCILLATOR_POLYNOMIAL_FILTERS.md](EXPONENTIAL_OSCILLATOR_POLYNOMIAL_FILTERS.md) | 150d17d |
 | INTFILTER | [EXPONENTIAL_OSCILLATOR_INTEGER_FILTERS.md](EXPONENTIAL_OSCILLATOR_INTEGER_FILTERS.md) | 34e1cfe |
+| SPATIAL | [EXPONENTIAL_OSCILLATOR_SPATIAL_SPECTRUM.md](EXPONENTIAL_OSCILLATOR_SPATIAL_SPECTRUM.md) | 4e15775 |
 | ENERGY | [SMOOTH_OSCILLATOR_DERIVATIVE_ENERGY.md](SMOOTH_OSCILLATOR_DERIVATIVE_ENERGY.md) | 893341b |
 | CURV | [SMOOTH_OSCILLATOR_POINTWISE_DERIVATIVES.md](SMOOTH_OSCILLATOR_POINTWISE_DERIVATIVES.md) | c9a69e1 |
 | POLES | [CURVATURE_POLE_SUM_AND_TAIL_BOUND.md](CURVATURE_POLE_SUM_AND_TAIL_BOUND.md) | 1a32bae |
@@ -347,7 +353,12 @@ R.1 与 R.2 是根目标下的兄弟研究方向：振子存在性证明不依�
 | R.2.5.8.4.5.5.4.1 / PROVED | 奇数阶二项式截断精确容斥下界。 | INTFILTER §1；经典Bonferroni，不消除筛法障碍。 |
 | R.2.5.8.4.5.5.4.2 / EXPERIMENT | 997例及至百万的整数审计，前三个十幂样例独立CRT复核。 | INTFILTER §2；997例h<=5，百万h=7，精确整数。 |
 | R.2.5.8.4.5.5.4.3 / PROVED | 若已有合法点，Chebyshev滤波有显式次数上界。 | INTFILTER §3；条件性，不可用于证明非空。 |
-| R.2.5.8.4.6 / OPEN + ACTIVE | 研究空间Fourier权重的Rayleigh商及逐振子矩阵演化。 | 用户确认；基函数须事先确定，不以已知素数对选点。 |
+| R.2.5.8.4.6 / OPEN | 研究空间Fourier权重的Rayleigh商及逐振子矩阵演化。 | SPATIAL；精确矩阵成立，低带宽与小素数单体基障碍已证。 |
+| R.2.5.8.4.6.1 / PROVED | 精确广义谱矩阵，逐振子PSD累加及最小特征值单调。 | SPATIAL §1；无限维局部化仅是等价重述。 |
+| R.2.5.8.4.6.2 / PROVED | 网格基D=O(N^(1-epsilon))时真实区间最小特征值趋于无穷。 | SPATIAL §2；周期原函数统一界与带宽估计。 |
+| R.2.5.8.4.6.3 / PROVED | y=N^alpha,0<alpha<1/6时，含全部r<=y单体谐波的空间真实区间最小特征值趋于无穷。 | SPATIAL §3；完整周期箭头矩阵下界及有限区间误差迁移。不覆盖全截止或多体频率。 |
+| R.2.5.8.4.6.4 / EXPERIMENT | N=100,1000,10000的网格/单体基比较及100的逐层谱变化。 | SPATIAL §4；只有100的65维网格通过，浮点未认证。 |
+| R.2.5.8.4.6.5 / OPEN + ACTIVE | 研究多素数联合频率的块结构与独立有限区间上界。 | SPATIAL §5；避免全周期迁移错误和已知谷底局部化。 |
 
 ## 5. 暂缓节点及当前活跃节点的详细档案
 
@@ -549,7 +560,7 @@ C(N)\ge f(N),\qquad B(N)\le g(N),\qquad f(N)>g(N).
 
 **Blocker / exit:** 固定次数标量多项式已被排除；增长阶矩及混合频率没有独立控制。若仍等价于原始筛计数，返回 .8.4 或 .8。
 
-### R.2.5.8.4.6 — 当前活跃节点
+### R.2.5.8.4.6 — 空间依赖研究子树
 
 **Parent:** R.2.5.8.4。
 
@@ -557,20 +568,31 @@ C(N)\ge f(N),\qquad B(N)\le g(N),\qquad f(N)>g(N).
 
 **Blocker / exit:** 任意维度局部化可能只等价于已知谷底，须区分结构性非空证书与通用逼近；若无独立估计则返回.8.4。
 
+### R.2.5.8.4.6.5 — 当前活跃节点
+
+**Parent:** R.2.5.8.4.6。
+
+**Objective:** 研究多振子联合频率空间（至少二体），推导块耦合及真实区间独立特征值上界<1。
+
+**Evidence:** SPATIAL §1–4；精确PSD矩阵，低带宽及小素数单体空间渐近障碍，有限数值实验。
+
+**Blocker / exit:** 全截止单体基尚未排除，联合频率可能重引入高维混频和筛法障碍。若无独立估计则回.8.4.6或.8.4；保留原三角模型分支。
+
 ## 6. 当前路径与证明依赖
 
 当前路径（breadcrumb）：
 
-R → R.2 → R.2.5 → R.2.5.8 → R.2.5.8.4 → **R.2.5.8.4.6**
+R → R.2 → R.2.5 → R.2.5.8 → R.2.5.8.4 → R.2.5.8.4.6 → **R.2.5.8.4.6.5**
 
 父节点返回顺序：
 
-1. R.2.5.8.4.6（当前）：空间Fourier谱矩阵。
-2. R.2.5.8.4：其他加法系统零点证书。
-3. R.2.5.8：其他指数振子研究方法。
-4. R.2.5：有限区间傅里叶分析（含并行R.2.5.7）。
-5. R.2：振子覆盖。
-6. R：重新评估一级方向。
+1. R.2.5.8.4.6.5（当前）：多振子联合频率空间证书。
+2. R.2.5.8.4.6：空间Fourier谱矩阵。
+3. R.2.5.8.4：其他加法系统零点证书。
+4. R.2.5.8：其他指数振子研究方法。
+5. R.2.5：有限区间傅里叶分析（含并行R.2.5.7）。
+6. R.2：振子覆盖。
+7. R：重新评估一级方向。
 
 关键数学依赖（不同于树层级）：
 
@@ -656,3 +678,4 @@ Last updated:
 | 2026-12-02 | v1.27 | SUBLEVEL（1258ffb）：证明sinc²精确插值、低能量单谷底结构及面积曲率双边界，997例及至百万输入数值审计；面积下界依赖合法点数，转向独立谱下界。 |
 | 2026-12-02 | v1.28 | POLYFILTER（150d17d）：多项式Rayleigh证书、真实区间固定次数渐近障碍及所有固定次数标量下逼近的求积推论；997例数值审计，转向增长阶或空间依赖证书，不宣称非空性已证。 |
 | 2026-12-02 | v1.29 | INTFILTER（34e1cfe）：精确容斥滤波、997例整数审计及条件性Chebyshev次数上界；暂缓标量滤波，用户确认空间谱矩阵新方向。 |
+| 2026-12-02 | v1.30 | SPATIAL（4e15775）：精确矩阵、PSD累加、低带宽及小素数单体谐波有限区间障碍；三组数值审计。转向多振子联合频率。 |
