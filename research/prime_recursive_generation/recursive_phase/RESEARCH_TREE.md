@@ -1,8 +1,8 @@
-# Goldbach Research Tree — v1.34
+# Goldbach Research Tree — v1.35
 
 - 更新日期：2026-12-02
 - 状态：用户已确认层级编码方案；本文件为当前递归/振子研究主线的长期导航入口。
-- 当前焦点：**R.2.5.8.5 — 指数惩罚重设计与独立幸存不变量**
+- 当前焦点：**R.2.5.8.5.3 — 固定谷底逐层幸存不变量**
 - 根目标：**R — 证明强哥德巴赫猜想**
 - 基线：93731e39827479a03b6575939f87083f74e1c605
 - 范围：覆盖当前递归、振子、傅里叶及相关搁置路线。更早期的圆法、二点关联、量子/群模型等历史研究尚未完整审计纳入；不得将本树理解为整个仓库的历史成果清单。
@@ -169,7 +169,10 @@ R 证明强哥德巴赫猜想 [OPEN]
                                     ├── R.2.5.8.4.6.5.5.6.5.1 全截止整数单体空间及整数谱矩阵 [PROVED]
                                     ├── R.2.5.8.4.6.5.5.6.5.2 六例精确负二次型证书 [EXPERIMENT]
                                     └── R.2.5.8.4.6.5.5.6.5.3 全截止整数单体空间普遍成功 [REFUTED]
-            └── R.2.5.8.5 指数惩罚重设计与独立幸存不变量 [OPEN, ACTIVE]
+            └── R.2.5.8.5 指数惩罚重设计与独立幸存不变量 [OPEN]
+                ├── R.2.5.8.5.1 光滑饱和惩罚递推 [PROVED]
+                ├── R.2.5.8.5.2 固定谷底光滑插值 [PROVED]
+                └── R.2.5.8.5.3 固定谷底逐层幸存不变量 [OPEN, ACTIVE]
     └── R.2.6 低阶联合分布的非空性证书 [OPEN, PARKED]
         ├── R.2.6.1 精确低阶联合边缘推出共同幸存的抽象命题 [REFUTED]
         └── R.2.6.2 反模型阶数可增长至 c log log z [PROVED]
@@ -220,6 +223,7 @@ R.1 与 R.2 是根目标下的兄弟研究方向：振子存在性证明不依�
 | NEARFREQ | [EXPONENTIAL_OSCILLATOR_NEAR_FREQUENCY_OBSTRUCTION.md](EXPONENTIAL_OSCILLATOR_NEAR_FREQUENCY_OBSTRUCTION.md) | 87d520c |
 | HIGHRES | [EXPONENTIAL_OSCILLATOR_HIGH_HARMONIC_RESONANCE.md](EXPONENTIAL_OSCILLATOR_HIGH_HARMONIC_RESONANCE.md) | 6281b49 |
 | INTSPEC | [EXPONENTIAL_OSCILLATOR_INTEGER_SPECTRUM.md](EXPONENTIAL_OSCILLATOR_INTEGER_SPECTRUM.md) | b34b8bf |
+| SATDES | [SATURATING_OSCILLATOR_DESIGN.md](SATURATING_OSCILLATOR_DESIGN.md) | b5a281d |
 | ENERGY | [SMOOTH_OSCILLATOR_DERIVATIVE_ENERGY.md](SMOOTH_OSCILLATOR_DERIVATIVE_ENERGY.md) | 893341b |
 | CURV | [SMOOTH_OSCILLATOR_POINTWISE_DERIVATIVES.md](SMOOTH_OSCILLATOR_POINTWISE_DERIVATIVES.md) | c9a69e1 |
 | POLES | [CURVATURE_POLE_SUM_AND_TAIL_BOUND.md](CURVATURE_POLE_SUM_AND_TAIL_BOUND.md) | 1a32bae |
@@ -402,7 +406,10 @@ R.1 与 R.2 是根目标下的兄弟研究方向：振子存在性证明不依�
 | R.2.5.8.4.6.5.5.6.5.1 / PROVED | 奇偶预筛后全单体谐波等价于模素数剩余类加法空间，H与B均为整数矩阵。 | INTSPEC §1；J>=D时Vandermonde保证满秩。 |
 | R.2.5.8.4.6.5.5.6.5.2 / EXPERIMENT | N=100至30000六个输入，整数向量精确认证负二次型。 | INTSPEC §2；另三大输入迭代未收敛，不作失败证明。 |
 | R.2.5.8.4.6.5.5.6.5.3 / REFUTED | 全截止整数单体空间对任意N均存在Rayleigh商<1。 | INTSPEC §3–4；N=50000的H−B严格正定，有理数残差下界>0.000167。 |
-| R.2.5.8.5 / OPEN + ACTIVE | 返回振子定义层，探索其他光滑非负指数惩罚与逐层幸存不变量。 | INTSPEC §5；必须独立控制真实区间，不能仅等价重述整除计数。 |
+| R.2.5.8.5 / OPEN | 返回振子定义层，探索其他光滑非负指数惩罚与逐层幸存不变量。 | SATDES；用户确认饱和惩罚设计。 |
+| R.2.5.8.5.1 / PROVED | H_k=(1−E_{k−1})h_k，整数总惩罚0或1，实数总惩罚在[0,1]。 | SATDES §2；失去振子独立性。 |
+| R.2.5.8.5.2 / PROVED | 紧支撑光滑固定谷底，逐层只填平新增非法谷底。 | SATDES §3；固定面积与扩展半单位边界。 |
+| R.2.5.8.5.3 / OPEN + ACTIVE | 独立控制新增排除面积及幸存不变量。 | SATDES §4；不得将已知幸存数用于证明其存在。 |
 
 ## 5. 暂缓节点及当前活跃节点的详细档案
 
@@ -652,7 +659,7 @@ C(N)\ge f(N),\qquad B(N)\le g(N),\qquad f(N)>g(N).
 
 **Blocker / exit:** 有限簇不足；全分布频率的Gram及耦合未控制，不能借已知合法点局部化。若不能获得独立算术界，返回.8.4.6重新评估空间方法。
 
-### R.2.5.8.5 — 当前活跃节点
+### R.2.5.8.5 — 饱和惩罚研究子树
 
 **Parent:** R.2.5.8。
 
@@ -662,19 +669,30 @@ C(N)\ge f(N),\qquad B(N)\le g(N),\qquad f(N)>g(N).
 
 **Blocker / exit:** 尚无普遍有限区间非空性估计；全截止整数单体基失败不能推出所有空间权重失败。新设计须提供独立机制，否则回R.2.5或R.2评估。
 
+### R.2.5.8.5.3 — 当前活跃节点
+
+**Parent:** R.2.5.8.5。
+
+**Objective:** 从固定谷底和饱和惩罚推导独立逐层面积下界或幸存不变量；明确形状不变量与算术存在性之间的区别。
+
+**Evidence:** SATDES §2–3。
+
+**Blocker / exit:** 面积等价于幸存数，需独立算术估计，不能循环使用非空性。
+
 ## 6. 当前路径与证明依赖
 
 当前路径（breadcrumb）：
 
-R → R.2 → R.2.5 → R.2.5.8 → **R.2.5.8.5**
+R → R.2 → R.2.5 → R.2.5.8 → R.2.5.8.5 → **R.2.5.8.5.3**
 
 父节点返回顺序：
 
-1. R.2.5.8.5（当前）：指数惩罚重设计与独立幸存不变量。
-2. R.2.5.8：其他指数振子研究方法（含暂缓谱矩阵路线）。
-3. R.2.5：有限区间傅里叶分析（含并行R.2.5.7）。
-4. R.2：振子覆盖。
-5. R：重新评估一级方向。
+1. R.2.5.8.5.3（当前）：固定谷底逐层幸存不变量。
+2. R.2.5.8.5：指数惩罚重设计。
+3. R.2.5.8：其他指数振子研究方法（含暂缓谱矩阵路线）。
+4. R.2.5：有限区间傅里叶分析（含并行R.2.5.7）。
+5. R.2：振子覆盖。
+6. R：重新评估一级方向。
 
 关键数学依赖（不同于树层级）：
 
@@ -765,3 +783,4 @@ Last updated:
 | 2026-12-02 | v1.32 | NEARFREQ（87d520c）：二频公式、模6统一Gram界、大素数首谐波平坦性与全截止首谐波障碍；近频及Gram数值审计，转向高次谐波共振。 |
 | 2026-12-02 | v1.33 | HIGHRES（6281b49）：CRT差频构造、稳定降能渐近式、有限收缩簇障碍及共振审计；转向全截止分布式整数谱空间。 |
 | 2026-12-02 | v1.34 | INTSPEC（b34b8bf）：整数谱矩阵、六例精确证书及N=50000正定反例；暂缓已测试空间谱路线，返回指数振子设计层。 |
+| 2026-12-02 | v1.35 | SATDES（b5a281d）：记录用户确认的饱和惩罚及固定谷底设计，开启独立面积/幸存不变量研究。 |
