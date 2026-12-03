@@ -1,0 +1,10 @@
+# Round 05 — transfer of prime-gap obstructions
+Read DESIGN, ROUND01–04 and pilot.py, lag_study.py, matched_null.py. ROUND05 absent. This round chooses a literature-backed theorem rather than a new experiment.
+
+## Exact transfer
+For consecutive odd primes a<b, put M=(a+b)/2 and g=b-a. For every integer 0<=d<g/2, both M-d and M+d are strictly inside (a,b), hence composite. At d=g/2 both are prime. Therefore D_M is nonempty and d_min(M)=g/2, H(M)=g/2-1 exactly. No Goldbach assumption. This improves on Round04 because it gives actual nonempty examples, not merely holes.
+
+Use Ford–Green–Konyagin–Maynard–Tao, Long gaps between primes, JAMS 31 (2018), 65–105, Theorem 1, https://doi.org/10.1090/jams/876 and https://arxiv.org/abs/1412.5029. For sufficiently large X, the maximum gap with upper endpoint <=X is at least c F(X), where F(X)=log X log_2 X log_4 X / log_3 X, iterated logarithms, c>0. Choose a maximizing gap and its midpoint M<=X. Since F is eventually increasing and diverges, these midpoints tend to infinity and d_min(M)>=c F(X)/2>=c F(M)/2. Thus limsup d_min(M)/log M=+infinity along centers with known representations, and infinitely many satisfy d_min(M)>=c' F(M). Every uniform O(log M) search radius is impossible, including arbitrarily large constant multiples. No claim that log^2 M suffices or that this transfer is novel. This is a necessary constraint, not a Goldbach proof.
+
+## Structural decomposition for next round
+For a center M let a<=M<=b be nearest primes on each side (if M prime take a=b=M). Any legal offset must be at least max(M-a,b-M). Equality holds at midpoint of consecutive primes; off-midpoint equality need not hold. This separates ordinary prime-free intervals from failure of reflected prime alignment. Next measure excess d_min-max(M-a,b-M) and ratio on nonempty supports, with residue-conditioned comparisons and independent bands. A large excess cannot be explained by the nearest ordinary prime gap alone. Do not assume it is independent of modular constraints. No new numerical run in this round, no new function design.
