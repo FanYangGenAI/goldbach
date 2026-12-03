@@ -1,0 +1,10 @@
+# Round 04 — logarithmic center-hole obstruction
+Read DESIGN, ROUND01–03, lag_study.py and matched_null.py; ROUND04 was absent. This records and strengthens the previous chat's fixed-radius CRT argument. No new numerical experiment or novelty claim.
+
+Define H(M) as the largest integer radius <= M-2 for which no legal offset occurs (allow -1 if zero is legal). For any integer k>=3 let P=product of primes <=k, and q be the smallest prime >k. Let a be the unique integer in [1,q-1] with aP=1 mod q, and M=(a+q)P. Then M>k+q+1 (P>=6 and q>k). For d=0, M is composite; for d=1, M-1 is a multiple of q greater than q; for 2<=d<=k, choose any prime divisor r of d. Since r<=k, r divides P and M-d, which exceeds r. Thus every M-d for 0<=d<=k is composite. In particular H(M)>=k. No assumption of Goldbach is used.
+
+By Bertrand's postulate q<2k and q<a+q<2q, hence log M=theta(k)+O(log k), where theta(k)=sum_{p<=k} log p. The prime number theorem gives theta(k)~k. Consequently log M/k->1 and limsup_{M->infinity} H(M)/log M >=1. Even without PNT, Chebyshev's upper bound theta(k)=O(k) gives an absolute positive logarithmic lower bound along an unbounded sequence. For any epsilon>0, infinitely many centers have no legal offset <=(1-epsilon)log M. This rules out every uniform o(log M) radius and any uniform c log M radius with c<1. If d_min is defined only on nonempty supports, the corresponding statement about d_min is conditional on Goldbach; the hole statement itself is unconditional.
+
+This is a one-sided obstruction, not an upper bound, not a counterexample to Goldbach, and not evidence that logarithmic radii suffice. The construction deliberately makes the left endpoint composite, so it does not use the full two-sided flexibility. It does not establish a new result in the literature.
+
+Next: compare actual nearest-distance extremes with residue-conditioned void probabilities; distinguish typical from worst-case scaling. Investigate whether two-sided covering congruences can improve the construction and whether any independent upper bound on holes is possible. No new function design.
