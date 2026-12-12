@@ -1,4 +1,4 @@
-# Goldbach Research Tree — v1.40
+# Goldbach Research Tree — v1.41
 
 - 更新日期：2026-12-12
 - 状态：用户已确认层级编码方案；本文件为当前递归/振子研究主线的长期导航入口。
@@ -198,6 +198,11 @@ R 证明强哥德巴赫猜想 [OPEN]
                                 └── R.2.5.8.5.3.7.6.6.4 三角域与删除预算审计 [EXPERIMENT]
                 └── R.2.5.8.5.4 饱和系统的独立结构机制 [OPEN]
                     └── R.2.5.8.5.4.1 按最小素因子统计合数端点 [OPEN, ACTIVE]
+                        ├── R.2.5.8.5.4.1.1 首次删除计数 [EXACT]
+                        ├── R.2.5.8.5.4.1.2 总体及余数类的必要条件 [PROVED, restricted]
+                        ├── R.2.5.8.5.4.1.3 短位移的几乎处处基准 [PROVED, restricted]
+                        ├── R.2.5.8.5.4.1.4 指定端点的中心传递假设 [REFUTED]
+                        └── R.2.5.8.5.4.1.5 有限计数审计 [EXPERIMENT]
     └── R.2.6 低阶联合分布的非空性证书 [OPEN, PARKED]
         ├── R.2.6.1 精确低阶联合边缘推出共同幸存的抽象命题 [REFUTED]
         └── R.2.6.2 反模型阶数可增长至 c log log z [PROVED]
@@ -253,6 +258,7 @@ R.1 与 R.2 是根目标下的兄弟研究方向：振子存在性证明不依�
 | RIGID | [SATURATING_OSCILLATOR_COHERENT_PHASE_RIGIDITY.md](SATURATING_OSCILLATOR_COHERENT_PHASE_RIGIDITY.md) | 087759a |
 | TERMFACTOR | [SATURATING_OSCILLATOR_TERMINAL_FACTOR_STRUCTURE.md](SATURATING_OSCILLATOR_TERMINAL_FACTOR_STRUCTURE.md) | d3e57dd |
 | TRIBUDGET | [SATURATING_OSCILLATOR_TRIANGULAR_TERMINAL_BUDGET.md](SATURATING_OSCILLATOR_TRIANGULAR_TERMINAL_BUDGET.md) | 839066e |
+| ROUGHSHIFT | [合数端点与短位移](goldbach_rough_shifts.md) · [复算](goldbach_audit.py) | 本次提交 |
 | ENERGY | [SMOOTH_OSCILLATOR_DERIVATIVE_ENERGY.md](SMOOTH_OSCILLATOR_DERIVATIVE_ENERGY.md) | 893341b |
 | CURV | [SMOOTH_OSCILLATOR_POINTWISE_DERIVATIVES.md](SMOOTH_OSCILLATOR_POINTWISE_DERIVATIVES.md) | c9a69e1 |
 | POLES | [CURVATURE_POLE_SUM_AND_TAIL_BOUND.md](CURVATURE_POLE_SUM_AND_TAIL_BOUND.md) | 1a32bae |
@@ -463,8 +469,12 @@ R.1 与 R.2 是根目标下的兄弟研究方向：振子存在性证明不依�
 | R.2.5.8.5.3.7.6.6.3 / PROVED, restricted | 利用经典Brun–Titchmarsh，壳内新增删除比例≪(w+1)²/(log²(w+2)log z)，w=o(sqrt(log z)loglog z)时趋零。 | TRIBUDGET §3；非逐输入、非前缀下界。 |
 | R.2.5.8.5.3.7.6.6.4 / EXPERIMENT | 40组因子域（奇偶各20）一致，20组奇z壳删除审计；z=99991,w=100预算60、最大实际删除31。 | TRIBUDGET §4；不枚举最终素数对。 |
 | R.2.5.8.5.4 / OPEN | 返回饱和系统设计层，寻找独立下界机制，优先审计真实输入变化下删除历史的结构。 | TRIBUDGET §5；避免重复旧PROP/GEOM/TAIL和奇偶障碍，未证传播或修复。 |
-
-| R.2.5.8.5.4.1 / OPEN + ACTIVE | 检验固定素数端点时，合数删除量能否独立压到前缀下界以下。 | 设计阶段。 |
+| R.2.5.8.5.4.1 / OPEN + ACTIVE | 检验固定素数端点时，合数删除量能否独立压到前缀下界以下。 | ROUGHSHIFT §6，需证明式 (11) 或找到一个适用下界且不超额的允许类。 |
+| R.2.5.8.5.4.1.1 / EXACT | 固定素数端点后按最小素因子扣除。 | ROUGHSHIFT §1，有序中心窗口。 |
+| R.2.5.8.5.4.1.2 / PROVED, restricted | 充分大反例要求总体超额大于 26%，且对几乎所有所选模数的全部允许类超额大于 20%。 | ROUGHSHIFT §2–3，线性筛和粗数定理的推导，待独立复核。 |
+| R.2.5.8.5.4.1.3 / PROVED, restricted | 每个大起点附近几乎所有位移的合数计数与基准渐近相符。 | ROUGHSHIFT §4，不能指定零位移。 |
+| R.2.5.8.5.4.1.4 / REFUTED | 大量对称位移共享指定素数且中心通过前缀，就可保留该素数。 | ROUGHSHIFT §5，有限反例及一般构造。 |
+| R.2.5.8.5.4.1.5 / EXPERIMENT | 五个输入的最小素因子计数与逐层删除结果相同。 | ROUGHSHIFT §7，有限复算。 |
 
 ## 5. 暂缓节点及当前活跃节点的详细档案
 
@@ -778,6 +788,8 @@ C(N)\ge f(N),\qquad B(N)\le g(N),\qquad f(N)>g(N).
 
 **父节点** R.2.5.8.5.4。固定一个素数端点，将另一端的每个合数唯一分配给最先删除它的素因子。目标是在不输入最终素数对数量的条件下，比较线性筛的前缀下界和合数计数的逐点上界。检查短位移和同余类是否能排除单个异常值。若只能处理几乎所有位移，保留逐点目标，不将平均外推至中心。
 
+**结果与返回条件** 见 ROUGHSHIFT §2–6。只在能独立处理指定偶数的式 (11) 或单个允许余数类时继续推进逐点估计。若方法只能再次给出位移平均，返回 R.2.5.8.5.4。
+
 ## 6. 当前路径与证明依赖
 
 当前路径（breadcrumb）：
@@ -889,3 +901,4 @@ Last updated:
 | 2026-12-02 | v1.39 | TRIBUDGET（839066e）：三角因子域、Brun–Titchmarsh壳内冗余宽度改进、40组域审计；单点等价边界，暂缓直接末端预算比较，返回饱和设计层。 |
 
 | 2026-12-12 | v1.40 | 开启 .5.4.1，检验合数删除量的逐点上界和真实位移下的传播。 |
+| 2026-12-12 | v1.41 | ROUGHSHIFT 记录合数端点下的必要超额、短位移、指定端点传递障碍与复算。单个偶数的上界仍未证明。 |
