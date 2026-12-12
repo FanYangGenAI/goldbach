@@ -1,4 +1,4 @@
-# Goldbach Research Tree — v1.45
+# Goldbach Research Tree — v1.46
 
 - 更新日期：2026-12-12
 - 状态：用户已确认层级编码方案；本文件为当前递归/振子研究主线的长期导航入口。
@@ -206,7 +206,8 @@ R 证明强哥德巴赫猜想 [OPEN]
                         ├── R.2.5.8.5.4.1.6 联合余数类的离散度 [PROVED, restricted]
                         ├── R.2.5.8.5.4.1.7 分段筛选与逐点常数 [PROVED, restricted, review pending]
                         ├── R.2.5.8.5.4.1.8 按素因子个数限制合数尾部 [PROVED, restricted, review pending]
-                        └── R.2.5.8.5.4.1.9 单端分布与分层上界足以排除空窗 [REFUTED, restricted, review pending]
+                        ├── R.2.5.8.5.4.1.9 单端分布与分层上界足以排除空窗 [REFUTED, restricted, review pending]
+                        └── R.2.5.8.5.4.1.10 双端奇偶偏差的充分阈值 [PROVED, restricted, review pending]
     └── R.2.6 低阶联合分布的非空性证书 [OPEN, PARKED]
         ├── R.2.6.1 精确低阶联合边缘推出共同幸存的抽象命题 [REFUTED]
         └── R.2.6.2 反模型阶数可增长至 c log log z [PROVED]
@@ -265,7 +266,8 @@ R.1 与 R.2 是根目标下的兄弟研究方向：振子存在性证明不依�
 | JOINTRES | [联合余数类的离散度](joint_residue_dispersion.md) | 7ae50b9 |
 | STAGED | [分段筛选](staged_sieve.md) · [常数复算](staged_sieve_bounds.py) | e320da2 |
 | SECTORS | [合数分层](factor_sectors.md) · [常数及枚举](factor_sectors.py) | 6d52457 |
-| PARITYBLOCK | [跨尺度奇偶反模型](parity_blocks.md) | 本次提交 |
+| PARITYBLOCK | [跨尺度奇偶反模型](parity_blocks.md) | 8ab366e |
+| PARITYBOUND | [双端奇偶偏差阈值](parity_threshold.md) · [常数与逐项复算](parity_threshold.py) | 本次提交 |
 | ROUGHSHIFT | [合数端点与短位移](goldbach_rough_shifts.md) · [复算](goldbach_audit.py) | 69a796d |
 | ENERGY | [SMOOTH_OSCILLATOR_DERIVATIVE_ENERGY.md](SMOOTH_OSCILLATOR_DERIVATIVE_ENERGY.md) | 893341b |
 | CURV | [SMOOTH_OSCILLATOR_POINTWISE_DERIVATIVES.md](SMOOTH_OSCILLATOR_POINTWISE_DERIVATIVES.md) | c9a69e1 |
@@ -487,6 +489,7 @@ R.1 与 R.2 是根目标下的兄弟研究方向：振子存在性证明不依�
 | R.2.5.8.5.4.1.7 / PROVED, restricted, review pending | 采用 Lichtman 定理 1.7 (1.7)，充分大中心空窗的必要范围为 1.275 < R_N < 1.333。 | STAGED §2–4。需独立复核筛权条件，尚未排除空窗。 |
 | R.2.5.8.5.4.1.8 / PROVED, restricted, review pending | 截止改为 N^(5/32) 时，充分大中心空窗要求 C₂+C₃ > 1.0894(Z₂+Z₃)。 | SECTORS §1–4。独立控制四因子及以上的尾部。 |
 | R.2.5.8.5.4.1.9 / REFUTED, restricted, review pending | 仅凭单端分布加分层上界能推出中心真素数搭档。 | PARITYBLOCK §1–6。固定整数集合反模型，未否定真素数的猜想。 |
+| R.2.5.8.5.4.1.10 / PROVED, restricted, review pending | 对充分大偶数，2G_N + H₁ − H₂/2 > 0.369 D_N。 | PARITYBOUND §1–5。未证 H₁ − H₂/2 的逐点上界。 |
 
 ## 5. 暂缓节点及当前活跃节点的详细档案
 
@@ -800,7 +803,7 @@ C(N)\ge f(N),\qquad B(N)\le g(N),\qquad f(N)>g(N).
 
 **父节点** R.2.5.8.5.4。固定一个素数端点，将另一端的每个合数唯一分配给最先删除它的素因子。目标是在不输入最终素数对数量的条件下，比较线性筛的前缀下界和合数计数的逐点上界。检查短位移和同余类是否能排除单个异常值。若只能处理几乎所有位移，保留逐点目标，不将平均外推至中心。
 
-**结果与返回条件** 见 ROUGHSHIFT §2–6。JOINTRES 说明典型类不提供独立放大。STAGED 把充分目标放宽至 C_N ≤ 1.275 Z_N。SECTORS 将另一截止下的问题缩至二、三因子合数。PARITYBLOCK 排除了只靠指定单端分布和分层上界的推理。需要能区分奇偶的输入及其充分阈值。若方法只能再次给出位移平均，返回 R.2.5.8.5.4。
+**结果与返回条件** 见 ROUGHSHIFT §2–6。JOINTRES 说明典型类不提供独立放大。STAGED 把充分目标放宽至 C_N ≤ 1.275 Z_N。SECTORS 将另一截止下的问题缩至二、三因子合数。PARITYBLOCK 排除了只靠指定单端分布和分层上界的推理。PARITYBOUND 给出独立的带符号和目标。下一步先检查该推导，再尝试逐点控制 H₁ − H₂/2 至 0.36 D_N 以下，特别注意 H₁ 中含有 −G_N，不能预设主结论。只排除极端奇偶偏差仍不够。若方法只能再次给出位移平均，返回 R.2.5.8.5.4。
 
 ## 6. 当前路径与证明依赖
 
@@ -918,3 +921,4 @@ Last updated:
 | 2026-12-12 | v1.43 | STAGED 用两次 Buchstab 分解及大余数定理收紧候选总量界。新增有理数区间复算。完整猜想仍为 OPEN。 |
 | 2026-12-12 | v1.44 | SECTORS 用乘法大筛和交换筛选给出合数分层上界。中心表示仍为 OPEN。 |
 | 2026-12-12 | v1.45 | PARITYBLOCK 构造固定集合，在稀疏无穷目标上保留指定余数估计和合数分层界，同时中心允许全空。 |
+| 2026-12-12 | v1.46 | PARITYBOUND 用 Chen 权与交换筛选推导带符号和的充分阈值，普遍上界仍为 OPEN。 |
