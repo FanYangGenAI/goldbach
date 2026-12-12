@@ -1,4 +1,4 @@
-# Goldbach Research Tree — v1.42
+# Goldbach Research Tree — v1.43
 
 - 更新日期：2026-12-12
 - 状态：用户已确认层级编码方案；本文件为当前递归/振子研究主线的长期导航入口。
@@ -204,7 +204,7 @@ R 证明强哥德巴赫猜想 [OPEN]
                         ├── R.2.5.8.5.4.1.4 指定端点的中心传递假设 [REFUTED]
                         ├── R.2.5.8.5.4.1.5 有限计数审计 [EXPERIMENT]
                         ├── R.2.5.8.5.4.1.6 联合余数类的离散度 [PROVED, restricted]
-                        └── R.2.5.8.5.4.1.7 分段筛选与逐点常数 [OPEN]
+                        └── R.2.5.8.5.4.1.7 分段筛选与逐点常数 [PROVED, restricted, review pending]
     └── R.2.6 低阶联合分布的非空性证书 [OPEN, PARKED]
         ├── R.2.6.1 精确低阶联合边缘推出共同幸存的抽象命题 [REFUTED]
         └── R.2.6.2 反模型阶数可增长至 c log log z [PROVED]
@@ -260,7 +260,8 @@ R.1 与 R.2 是根目标下的兄弟研究方向：振子存在性证明不依�
 | RIGID | [SATURATING_OSCILLATOR_COHERENT_PHASE_RIGIDITY.md](SATURATING_OSCILLATOR_COHERENT_PHASE_RIGIDITY.md) | 087759a |
 | TERMFACTOR | [SATURATING_OSCILLATOR_TERMINAL_FACTOR_STRUCTURE.md](SATURATING_OSCILLATOR_TERMINAL_FACTOR_STRUCTURE.md) | d3e57dd |
 | TRIBUDGET | [SATURATING_OSCILLATOR_TRIANGULAR_TERMINAL_BUDGET.md](SATURATING_OSCILLATOR_TRIANGULAR_TERMINAL_BUDGET.md) | 839066e |
-| JOINTRES | [联合余数类的离散度](joint_residue_dispersion.md) | 本次提交 |
+| JOINTRES | [联合余数类的离散度](joint_residue_dispersion.md) | 7ae50b9 |
+| STAGED | [分段筛选](staged_sieve.md) · [常数复算](staged_sieve_bounds.py) | 本次提交 |
 | ROUGHSHIFT | [合数端点与短位移](goldbach_rough_shifts.md) · [复算](goldbach_audit.py) | 69a796d |
 | ENERGY | [SMOOTH_OSCILLATOR_DERIVATIVE_ENERGY.md](SMOOTH_OSCILLATOR_DERIVATIVE_ENERGY.md) | 893341b |
 | CURV | [SMOOTH_OSCILLATOR_POINTWISE_DERIVATIVES.md](SMOOTH_OSCILLATOR_POINTWISE_DERIVATIVES.md) | c9a69e1 |
@@ -472,14 +473,14 @@ R.1 与 R.2 是根目标下的兄弟研究方向：振子存在性证明不依�
 | R.2.5.8.5.3.7.6.6.3 / PROVED, restricted | 利用经典Brun–Titchmarsh，壳内新增删除比例≪(w+1)²/(log²(w+2)log z)，w=o(sqrt(log z)loglog z)时趋零。 | TRIBUDGET §3；非逐输入、非前缀下界。 |
 | R.2.5.8.5.3.7.6.6.4 / EXPERIMENT | 40组因子域（奇偶各20）一致，20组奇z壳删除审计；z=99991,w=100预算60、最大实际删除31。 | TRIBUDGET §4；不枚举最终素数对。 |
 | R.2.5.8.5.4 / OPEN | 返回饱和系统设计层，寻找独立下界机制，优先审计真实输入变化下删除历史的结构。 | TRIBUDGET §5；避免重复旧PROP/GEOM/TAIL和奇偶障碍，未证传播或修复。 |
-| R.2.5.8.5.4.1 / OPEN + ACTIVE | 检验固定素数端点时，合数删除量能否独立压到前缀下界以下。 | ROUGHSHIFT §6，需证明式 (11) 或找到一个适用下界且不超额的允许类。 |
+| R.2.5.8.5.4.1 / OPEN + ACTIVE | 检验固定素数端点时，合数删除量能否独立压到前缀下界以下。 | STAGED §4，合数项仍缺独立上界。 |
 | R.2.5.8.5.4.1.1 / EXACT | 固定素数端点后按最小素因子扣除。 | ROUGHSHIFT §1，有序中心窗口。 |
 | R.2.5.8.5.4.1.2 / PROVED, restricted | 充分大反例要求总体超额大于 26%，且对几乎所有所选模数的全部允许类超额大于 20%。 | ROUGHSHIFT §2–3，线性筛和粗数定理的推导，待独立复核。 |
 | R.2.5.8.5.4.1.3 / PROVED, restricted | 每个大起点附近几乎所有位移的合数计数与基准渐近相符。 | ROUGHSHIFT §4，不能指定零位移。 |
 | R.2.5.8.5.4.1.4 / REFUTED | 大量对称位移共享指定素数且中心通过前缀，就可保留该素数。 | ROUGHSHIFT §5，有限反例及一般构造。 |
 | R.2.5.8.5.4.1.5 / EXPERIMENT | 五个输入的最小素因子计数与逐层删除结果相同。 | ROUGHSHIFT §7，有限复算。 |
 | R.2.5.8.5.4.1.6 / PROVED, restricted | 至多 19 个给定范围素数的乘积，典型联合类重复全局比值。 | JOINTRES §1–2，不含所有类。 |
-| R.2.5.8.5.4.1.7 / OPEN | 检验分段筛选能否改善 .1.2 的两个端点。 | JOINTRES §3。 |
+| R.2.5.8.5.4.1.7 / PROVED, restricted, review pending | 采用 Lichtman 定理 1.7 (1.7)，充分大中心空窗的必要范围为 1.275 < R_N < 1.333。 | STAGED §2–4。需独立复核筛权条件，尚未排除空窗。 |
 
 ## 5. 暂缓节点及当前活跃节点的详细档案
 
@@ -793,7 +794,7 @@ C(N)\ge f(N),\qquad B(N)\le g(N),\qquad f(N)>g(N).
 
 **父节点** R.2.5.8.5.4。固定一个素数端点，将另一端的每个合数唯一分配给最先删除它的素因子。目标是在不输入最终素数对数量的条件下，比较线性筛的前缀下界和合数计数的逐点上界。检查短位移和同余类是否能排除单个异常值。若只能处理几乎所有位移，保留逐点目标，不将平均外推至中心。
 
-**结果与返回条件** 见 ROUGHSHIFT §2–6。JOINTRES 排除典型类独立放大的理由，转向逐点界常数。只在能独立处理指定偶数的式 (11) 或单个允许余数类时继续推进逐点估计。若方法只能再次给出位移平均，返回 R.2.5.8.5.4。
+**结果与返回条件** 见 ROUGHSHIFT §2–6。JOINTRES 说明典型类不提供独立放大。STAGED 把充分目标放宽至 C_N ≤ 1.275 Z_N。需要直接控制合数项，或找到一个适用下界且不超额的允许类。若方法只能再次给出位移平均，返回 R.2.5.8.5.4。
 
 ## 6. 当前路径与证明依赖
 
@@ -908,3 +909,4 @@ Last updated:
 | 2026-12-12 | v1.40 | 开启 .5.4.1，检验合数删除量的逐点上界和真实位移下的传播。 |
 | 2026-12-12 | v1.41 | ROUGHSHIFT 记录合数端点下的必要超额、短位移、指定端点传递障碍与复算。单个偶数的上界仍未证明。 |
 | 2026-12-12 | v1.42 | JOINTRES 证明典型联合余数类复现整体比值，定义分段筛选检验。 |
+| 2026-12-12 | v1.43 | STAGED 用两次 Buchstab 分解及大余数定理收紧候选总量界。新增有理数区间复算。完整猜想仍为 OPEN。 |
