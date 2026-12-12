@@ -1,4 +1,4 @@
-# Goldbach Research Tree — v1.49
+# Goldbach Research Tree — v1.50
 
 - 更新日期：2026-12-12
 - 状态：用户已确认层级编码方案；本文件为当前递归/振子研究主线的长期导航入口。
@@ -210,7 +210,8 @@ R 证明强哥德巴赫猜想 [OPEN]
                         ├── R.2.5.8.5.4.1.10 双端奇偶偏差的充分阈值 [PROVED, restricted, review pending]
                         ├── R.2.5.8.5.4.1.11 带符号充分阈值的有理参数改进 [PROVED, restricted, review pending]
                         ├── R.2.5.8.5.4.1.12 粗数端点的单位 Möbius 转移 [PROVED, restricted, review pending]
-                        └── R.2.5.8.5.4.1.13 单位 Möbius 逐点构造的支持障碍 [REFUTED, restricted, review pending]
+                        ├── R.2.5.8.5.4.1.13 单位 Möbius 逐点构造的支持障碍 [REFUTED, restricted, review pending]
+                        └── R.2.5.8.5.4.1.14 单位 Möbius 带符号目标的有限审计 [EXPERIMENT]
     └── R.2.6 低阶联合分布的非空性证书 [OPEN, PARKED]
         ├── R.2.6.1 精确低阶联合边缘推出共同幸存的抽象命题 [REFUTED]
         └── R.2.6.2 反模型阶数可增长至 c log log z [PROVED]
@@ -273,7 +274,8 @@ R.1 与 R.2 是根目标下的兄弟研究方向：振子存在性证明不依�
 | PARITYBOUND | [双端奇偶偏差阈值](parity_threshold.md) · [常数与逐项复算](parity_threshold.py) | 1ec4184 |
 | PARITYOPT | [有理参数改进](parity_threshold_optimized.md) · [向外取整复算](parity_threshold_optimized.py) | 0b69d27 |
 | UNITARY | [粗数端点的单位 Möbius 转移](unitary_mobius_transfer.md) | e314e7d |
-| UNITARYNO | [单位 Möbius 逐点构造的支持障碍](unitary_support_obstruction.md) | 本次提交 |
+| UNITARYNO | [单位 Möbius 逐点构造的支持障碍](unitary_support_obstruction.md) | 71f4f6c |
+| UNITARYAUDIT | [单位 Möbius 带符号目标的有限审计](unitary_signed_sum_audit.md) · [复算](unitary_signed_sum_audit.cpp) | 本次提交 |
 | ROUGHSHIFT | [合数端点与短位移](goldbach_rough_shifts.md) · [复算](goldbach_audit.py) | 69a796d |
 | ENERGY | [SMOOTH_OSCILLATOR_DERIVATIVE_ENERGY.md](SMOOTH_OSCILLATOR_DERIVATIVE_ENERGY.md) | 893341b |
 | CURV | [SMOOTH_OSCILLATOR_POINTWISE_DERIVATIVES.md](SMOOTH_OSCILLATOR_POINTWISE_DERIVATIVES.md) | c9a69e1 |
@@ -499,6 +501,7 @@ R.1 与 R.2 是根目标下的兄弟研究方向：振子存在性证明不依�
 | R.2.5.8.5.4.1.11 / PROVED, restricted, review pending | 取 b=8/87 时，充分阈值严格提高为 2G_N + H₁ − H₂/2 > 0.3697 D_N。 | PARITYOPT §1–5。参数扫描不作为最优性证明，逐点上界仍缺。 |
 | R.2.5.8.5.4.1.12 / PROVED, restricted, review pending | 在当前粗数支持上，将 Liouville 符号替换为单位 Möbius 符号只产生 o(D_N) 的逐点误差。 | UNITARY §1–5。现有无支持限制的符号模式定理不能直接推出所需上界。 |
 | R.2.5.8.5.4.1.13 / REFUTED, restricted, review pending | 把单位 Möbius 论文的逐点四分解直接限制到当前粗数支持，可控制所需带符号和。 | UNITARYNO §1–5。每个构造对都含固定小因子 2 或不超过 $2\log N$ 的素因子，故与支持完全不相交。 |
+| R.2.5.8.5.4.1.14 / EXPERIMENT | 逐项计算单位 Möbius 带符号充分目标，检验 0.36 阈值的有限行为。 | UNITARYAUDIT §1–3。穷举至 $2\cdot10^5$ 并作两个固定种子样本；有限数据不外推。 |
 
 ## 5. 暂缓节点及当前活跃节点的详细档案
 
@@ -812,7 +815,7 @@ C(N)\ge f(N),\qquad B(N)\le g(N),\qquad f(N)>g(N).
 
 **父节点** R.2.5.8.5.4。固定一个素数端点，将另一端的每个合数唯一分配给最先删除它的素因子。目标是在不输入最终素数对数量的条件下，比较线性筛的前缀下界和合数计数的逐点上界。检查短位移和同余类是否能排除单个异常值。若只能处理几乎所有位移，保留逐点目标，不将平均外推至中心。
 
-**结果与返回条件** 见 ROUGHSHIFT §2–6。JOINTRES 说明典型类不提供独立放大。STAGED 把充分目标放宽至 C_N ≤ 1.275 Z_N。SECTORS 将另一截止下的问题缩至二、三因子合数。PARITYBLOCK 排除了只靠指定单端分布和分层上界的推理。PARITYOPT 将独立的带符号和目标提高到 0.3697 D_N。UNITARY 证明可在 o(D_N) 误差内改用单位 Möbius 符号。UNITARYNO 进一步证明现有逐点四分解因强制引入固定小素因子而与粗数支持完全不相交，故停止直接移植子方向。若继续单位 Möbius 路线，必须找到保持粗数支持的逐点关联机制，且达到 N/log²N 尺度；现有傅里叶结论只有几乎处处量词。特别注意 H₁ 中含有 −G_N，不能预设主结论。若只能再次得到无权全区间或位移平均，返回 R.2.5.8.5.4。
+**结果与返回条件** 见 ROUGHSHIFT §2–6。JOINTRES 说明典型类不提供独立放大。STAGED 把充分目标放宽至 C_N ≤ 1.275 Z_N。SECTORS 将另一截止下的问题缩至二、三因子合数。PARITYBLOCK 排除了只靠指定单端分布和分层上界的推理。PARITYOPT 将独立的带符号和目标提高到 0.3697 D_N。UNITARY 证明可在 o(D_N) 误差内改用单位 Möbius 符号。UNITARYNO 证明现有逐点四分解与粗数支持完全不相交。UNITARYAUDIT 说明 0.36 不是有限组合恒等式，但固定样本中归一化极值随尺度下降，未否定渐近目标。若继续单位 Möbius 路线，必须找到保持粗数支持且达到 N/log²N 尺度的逐点关联机制；有限数据、无权全区间和位移平均都不够。特别注意 H₁ 中含有 −G_N，不能预设主结论。
 
 ## 6. 当前路径与证明依赖
 
@@ -934,6 +937,8 @@ Last updated:
 | 2026-12-12 | v1.47 | PARITYOPT 取 b=8/87，把认证的带符号充分阈值由 0.369 提高到 0.3697；普遍上界仍为 OPEN。 |
 | 2026-12-12 | v1.48 | UNITARY 证明粗数支持上的 Liouville 符号可逐点转移为单位 Möbius 符号，误差为 o(D_N)；支持受限上界仍为 OPEN。 |
 | 2026-12-12 | v1.49 | UNITARYNO 严格排除直接移植单位 Möbius 逐点四分解：构造族全部含固定小因子，100% 落在当前粗数支持之外。 |
+| 2026-12-12 | v1.50 | UNITARYAUDIT 精确计算带符号和：0.36 阈值在小范围有反例，固定样本中归一化极值随尺度下降；只登记为有限实验。 |
+
 
 
 
