@@ -1,4 +1,4 @@
-# Goldbach Research Tree — v1.52
+# Goldbach Research Tree — v1.53
 
 - 更新日期：2026-12-12
 - 状态：用户已确认层级编码方案；本文件为当前递归/振子研究主线的长期导航入口。
@@ -213,7 +213,8 @@ R 证明强哥德巴赫猜想 [OPEN]
                         ├── R.2.5.8.5.4.1.13 单位 Möbius 逐点构造的支持障碍 [REFUTED, restricted, review pending]
                         ├── R.2.5.8.5.4.1.14 单位 Möbius 带符号目标的有限审计 [EXPERIMENT]
                         ├── R.2.5.8.5.4.1.15 Chen 线性权重的斜率障碍 [PROVED, restricted, review pending]
-                        └── R.2.5.8.5.4.1.16 第二交换区域的斜率障碍 [PROVED, restricted, review pending]
+                        ├── R.2.5.8.5.4.1.16 第二交换区域的斜率障碍 [PROVED, restricted, review pending]
+                        └── R.2.5.8.5.4.1.17 Chen 权非线性截断及独立目标审计 [PROVED, restricted + EXPERIMENT]
     └── R.2.6 低阶联合分布的非空性证书 [OPEN, PARKED]
         ├── R.2.6.1 精确低阶联合边缘推出共同幸存的抽象命题 [REFUTED]
         └── R.2.6.2 反模型阶数可增长至 c log log z [PROVED]
@@ -279,7 +280,8 @@ R.1 与 R.2 是根目标下的兄弟研究方向：振子存在性证明不依�
 | UNITARYNO | [单位 Möbius 逐点构造的支持障碍](unitary_support_obstruction.md) | 71f4f6c |
 | UNITARYAUDIT | [单位 Möbius 带符号目标的有限审计](unitary_signed_sum_audit.md) · [复算](unitary_signed_sum_audit.cpp) | 92333e8 |
 | CHENSLOPE | [Chen 线性权重的斜率障碍](chen_linear_slope_barrier.md) | 5715c4d |
-| CHENSECTOR2 | [第二交换区域的斜率障碍](chen_two_sector_barrier.md) · [有理复算](chen_two_sector_barrier.py) | 本次提交 |
+| CHENSECTOR2 | [第二交换区域的斜率障碍](chen_two_sector_barrier.md) · [有理复算](chen_two_sector_barrier.py) | 4f82baf |
+| CHENTRUNC | [Chen 权非线性截断及独立目标审计](chen_truncated_weight.md) · [有限复算](unitary_signed_sum_audit.cpp) | 本次提交 |
 | ROUGHSHIFT | [合数端点与短位移](goldbach_rough_shifts.md) · [复算](goldbach_audit.py) | 69a796d |
 | ENERGY | [SMOOTH_OSCILLATOR_DERIVATIVE_ENERGY.md](SMOOTH_OSCILLATOR_DERIVATIVE_ENERGY.md) | 893341b |
 | CURV | [SMOOTH_OSCILLATOR_POINTWISE_DERIVATIVES.md](SMOOTH_OSCILLATOR_POINTWISE_DERIVATIVES.md) | c9a69e1 |
@@ -508,6 +510,7 @@ R.1 与 R.2 是根目标下的兄弟研究方向：振子存在性证明不依�
 | R.2.5.8.5.4.1.14 / EXPERIMENT | 逐项计算单位 Möbius 带符号充分目标，检验 0.36 阈值的有限行为。 | UNITARYAUDIT §1–3。穷举至 $2\cdot10^5$ 并作两个固定种子样本；有限数据不外推。 |
 | R.2.5.8.5.4.1.15 / PROVED, restricted, review pending | 在当前单交换区域架构中，$W_\theta=1-\theta a$ 的斜率 $\theta=1/2$ 唯一最大化认证常数。 | CHENSLOPE §1–3。$\theta<1/2$ 需新增交换区域；不排除非线性权重。 |
 | R.2.5.8.5.4.1.16 / PROVED, restricted, review pending | 加入 $a(q)=2$ 的第二三因子交换区域后，从 $1/2$ 降低线性斜率只会严格削弱充分常数。 | CHENSECTOR2 §1–4。导数严格为正。 |
+| R.2.5.8.5.4.1.17 / PROVED, restricted + EXPERIMENT | 非线性截断权保留 0.3697 下界并消去高因子层；显式剥离 $-G_N$ 后得到独立目标。 | CHENTRUNC §1–4。独立目标在全部有限样本中远高于 0.36；不作渐近外推。 |
 
 ## 5. 暂缓节点及当前活跃节点的详细档案
 
@@ -821,7 +824,7 @@ C(N)\ge f(N),\qquad B(N)\le g(N),\qquad f(N)>g(N).
 
 **父节点** R.2.5.8.5.4。固定一个素数端点，将另一端的每个合数唯一分配给最先删除它的素因子。目标是在不输入最终素数对数量的条件下，比较线性筛的前缀下界和合数计数的逐点上界。检查短位移和同余类是否能排除单个异常值。若只能处理几乎所有位移，保留逐点目标，不将平均外推至中心。
 
-**结果与返回条件** 见 ROUGHSHIFT §2–6。JOINTRES 说明典型类不提供独立放大。STAGED 把充分目标放宽至 C_N ≤ 1.275 Z_N。SECTORS 将另一截止下的问题缩至二、三因子合数。PARITYBLOCK 排除了只靠指定单端分布和分层上界的推理。PARITYOPT 将独立的带符号和目标提高到 0.3697 D_N。UNITARY 证明可在 o(D_N) 误差内改用单位 Möbius 符号。UNITARYNO 证明现有逐点四分解与粗数支持完全不相交。UNITARYAUDIT 说明 0.36 不是有限组合恒等式，但固定样本中归一化极值随尺度下降。CHENSLOPE 与 CHENSECTOR2 证明在线性权重下，单纯调斜率以及补入第二三因子交换区域都不能改进 $1/2$；继续权重路线需采用非线性权重或新的高因子层控制。若继续单位 Möbius 路线，必须找到保持粗数支持且达到 N/log²N 尺度的逐点关联机制。特别注意 H₁ 中含有 −G_N，不能预设主结论。
+**结果与返回条件** 见 ROUGHSHIFT §2–6。JOINTRES 说明典型类不提供独立放大。STAGED 把充分目标放宽至 C_N ≤ 1.275 Z_N。SECTORS 将另一截止下的问题缩至二、三因子合数。PARITYBLOCK 排除了只靠指定单端分布和分层上界的推理。PARITYOPT 将独立的带符号和目标提高到 0.3697 D_N。UNITARY 证明可在 o(D_N) 误差内改用单位 Möbius 符号。UNITARYNO 证明现有逐点四分解与粗数支持完全不相交。UNITARYAUDIT 说明 0.36 不是有限组合恒等式。CHENSLOPE 与 CHENSECTOR2 排除线性斜率及第二交换区域改进。CHENTRUNC 以非线性截断消去高因子层，但显式剥离隐藏的 $-G_N$ 后，独立目标在全部有限样本中远高于阈值，故不作为独立上界主线。下一步必须控制真实的逐点奇偶抵消，不能借用 $G_N$ 正性。 
 
 ## 6. 当前路径与证明依赖
 
@@ -946,6 +949,7 @@ Last updated:
 | 2026-12-12 | v1.50 | UNITARYAUDIT 精确计算带符号和：0.36 阈值在小范围有反例，固定样本中归一化极值随尺度下降；只登记为有限实验。 |
 | 2026-12-12 | v1.51 | CHENSLOPE 证明当前单交换区域下线性权重斜率 $1/2$ 已唯一最优，排除只调斜率的常数改进。 |
 | 2026-12-12 | v1.52 | CHENSECTOR2 加入 $a(q)=2$ 三因子交换区域，证明其筛罚项使降低斜率严格变差。 |
+| 2026-12-12 | v1.53 | CHENTRUNC 证明非线性截断保留充分常数；同时揭示消去隐藏 $-G_N$ 后的独立目标在有限数据上不可行。 |
 
 
 

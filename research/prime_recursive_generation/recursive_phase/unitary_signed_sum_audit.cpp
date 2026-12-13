@@ -41,6 +41,13 @@ int main(int argc, char** argv) {
     long double max_hg = 0, max_dn = 0, min_hg = 0, min_dn = 0;
     int max_n = 0, min_n = 0;
     long long violations = 0, total = 0;
+    long double trunc_max_ratio = -1e100L, trunc_min_ratio = 1e100L;
+    int trunc_max_n = 0, trunc_min_n = 0;
+    long long trunc_violations = 0;
+    long double independent_max_ratio = -1e100L;
+    long double independent_min_ratio = 1e100L;
+    int independent_max_n = 0, independent_min_n = 0;
+    long long independent_violations = 0;
     int first = start + (start & 1);
     vector<int> targets;
     if (!sample_count) {
@@ -63,10 +70,12 @@ int main(int argc, char** argv) {
         const long double y = std::pow((long double)n, 8.0L / 87.0L);
         const long double c = std::cbrt((long double)n);
         const long double z = std::pow((long double)n, 1.0L / 6.0L);
-        long long twice_h1g = 0, h2g = 0;
+        long long twice_h1g = 0, twice_h1g_trunc = 0, h2g = 0;
+        long long gold = 0;
         int lo = 2 * n / 5 + 1, hi = 3 * n / 5;
         for (int q = lo; q <= hi; ++q) {
             int p = n - q;
+            if (prime[p] && prime[q]) ++gold;
             if (spf[q] <= y) continue;
             if (prime[p]) {
                 int a = 0, v = q;
@@ -76,6 +85,7 @@ int main(int argc, char** argv) {
                     v /= r;
                 }
                 twice_h1g += (2 - a) * unitary[q];
+                if (a <= 1) twice_h1g_trunc += (2 - a) * unitary[q];
             }
             if (bigomega[q] == 3) {
                 int r = spf[q], v = q / r;
@@ -86,6 +96,8 @@ int main(int argc, char** argv) {
             }
         }
         const long double hg = 0.5L * twice_h1g - 0.5L * h2g;
+        const long double hg_trunc =
+            0.5L * twice_h1g_trunc - 0.5L * h2g;
         long double singular = two_c2;
         int v = n;
         while (v > 1) {
@@ -95,11 +107,23 @@ int main(int argc, char** argv) {
         }
         long double dn = singular * n / (5.0L * std::log((long double)n) * std::log((long double)n));
         long double ratio = hg / dn;
+        long double trunc_ratio = hg_trunc / dn;
+        long double independent_ratio = (hg_trunc + gold) / dn;
         if (ratio > max_ratio)
             max_ratio = ratio, max_n = n, max_hg = hg, max_dn = dn;
         if (ratio < min_ratio)
             min_ratio = ratio, min_n = n, min_hg = hg, min_dn = dn;
         if (ratio > 0.36L) ++violations;
+        if (trunc_ratio > trunc_max_ratio)
+            trunc_max_ratio = trunc_ratio, trunc_max_n = n;
+        if (trunc_ratio < trunc_min_ratio)
+            trunc_min_ratio = trunc_ratio, trunc_min_n = n;
+        if (trunc_ratio > 0.36L) ++trunc_violations;
+        if (independent_ratio > independent_max_ratio)
+            independent_max_ratio = independent_ratio, independent_max_n = n;
+        if (independent_ratio < independent_min_ratio)
+            independent_min_ratio = independent_ratio, independent_min_n = n;
+        if (independent_ratio > 0.36L) ++independent_violations;
         ++total;
     }
     cout << std::setprecision(12)
@@ -111,4 +135,16 @@ int main(int argc, char** argv) {
          << "min_Hg_over_D " << (double)min_ratio << " at_N " << min_n << "\n"
          << "min_Hg_D " << (double)min_hg << " " << (double)min_dn << "\n"
          << "violations_of_0.36 " << violations << " of " << total << "\n";
+    cout << "trunc_max_Hg_over_D " << (double)trunc_max_ratio
+         << " at_N " << trunc_max_n << "\n"
+         << "trunc_min_Hg_over_D " << (double)trunc_min_ratio
+         << " at_N " << trunc_min_n << "\n"
+         << "trunc_violations_of_0.36 " << trunc_violations
+         << " of " << total << "\n";
+    cout << "independent_max_over_D " << (double)independent_max_ratio
+         << " at_N " << independent_max_n << "\n"
+         << "independent_min_over_D " << (double)independent_min_ratio
+         << " at_N " << independent_min_n << "\n"
+         << "independent_violations_of_0.36 " << independent_violations
+         << " of " << total << "\n";
 }
