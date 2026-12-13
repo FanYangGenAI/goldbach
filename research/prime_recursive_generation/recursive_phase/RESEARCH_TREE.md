@@ -1,4 +1,4 @@
-# Goldbach Research Tree — v1.73
+# Goldbach Research Tree — v1.74
 
 - 更新日期：2026-12-12
 - 状态：用户已确认层级编码方案；本文件为当前递归/振子研究主线的长期导航入口。
@@ -234,7 +234,8 @@ R 证明强哥德巴赫猜想 [OPEN]
                         ├── R.2.5.8.5.4.1.34 直接三卷积分组的精确投影与三候选归约 [PROVED]
                         ├── R.2.5.8.5.4.1.35 直接三卷积分组的双多面体精确归约 [PROVED]
                         ├── R.2.5.8.5.4.1.36 双多面体的精确 rho 纤维消元 [PROVED analytic reduction + EXPERIMENT]
-                        └── R.2.5.8.5.4.1.37 全部五因子交换端点的独立逐偶数上界 [PROVED]
+                        ├── R.2.5.8.5.4.1.37 全部五因子交换端点的独立逐偶数上界 [PROVED]
+                        └── R.2.5.8.5.4.1.38 奇数因子层的精确线性筛常数上界 [PROVED]
     └── R.2.6 低阶联合分布的非空性证书 [OPEN, PARKED]
         ├── R.2.6.1 精确低阶联合边缘推出共同幸存的抽象命题 [REFUTED]
         └── R.2.6.2 反模型阶数可增长至 c log log z [PROVED]
@@ -322,6 +323,7 @@ R.1 与 R.2 是根目标下的兄弟研究方向：振子存在性证明不依�
 | CHENV5POLY2 | [直接三卷积分组的双多面体精确归约](chen_v5_two_polytope_reduction.md) · [双算法复算](chen_v5_factorization_coverage.py) | 本次提交 |
 | CHENV5FIBER | [双多面体的精确 rho 纤维消元](chen_v5_rho_fiber_reduction.md) · [解析纤维复算](chen_v5_fiber_integral.py) | 本次提交 |
 | CHENV5GLOBAL | [全部五因子交换端点的独立逐偶数上界](chen_v5_global_endpoint_bound.md) · [有向舍入常数](chen_v5_global_bound.py) | 本次提交 |
+| CHENODDGLOBAL | [奇数因子层的精确线性筛常数上界](chen_odd_layers_sharp_sieve_bound.md) · [有向舍入复算](chen_odd_layers_global_bound.py) | 本次提交 |
 | ROUGHSHIFT | [合数端点与短位移](goldbach_rough_shifts.md) · [复算](goldbach_audit.py) | 69a796d |
 | ENERGY | [SMOOTH_OSCILLATOR_DERIVATIVE_ENERGY.md](SMOOTH_OSCILLATOR_DERIVATIVE_ENERGY.md) | 893341b |
 | CURV | [SMOOTH_OSCILLATOR_POINTWISE_DERIVATIVES.md](SMOOTH_OSCILLATOR_POINTWISE_DERIVATIVES.md) | c9a69e1 |
@@ -571,6 +573,7 @@ R.1 与 R.2 是根目标下的兄弟研究方向：振子存在性证明不依�
 | R.2.5.8.5.4.1.35 / PROVED | 排除“余下两因子同入 $b$”候选；全部 27 分配精确等价于两个线性多面体，并以有理正余量见证证明二者都必要。 | CHENV5POLY2 §1–5。严格结构化工具适用域；尚缺多面体积分、dyadic 求和和逐偶数 $V_5$ 上界。 |
 | R.2.5.8.5.4.1.36 / PROVED analytic reduction + EXPERIMENT | 固定前三个五因子指数后，全部直接可行 $\rho$ 精确化为至多三个显式区间；以 $\operatorname{Li}_2$ 原函数解析积分端点权，将自然积分从五维降至四维。 | CHENV5FIBER §1–5。区间公式与原函数严格；$20.3583\%$ 仍为有限 QMC。尚缺四维认证积分和分布余项求和。 |
 | R.2.5.8.5.4.1.37 / PROVED | 将平方根以下乘法大筛和一维粗数上筛直接用于完整五因子权，证明对每个充分大偶数 $V_5<0.019021D_N$。 | CHENV5GLOBAL §1–6。独立于 Goldbach 对；手算界为 $87/3840$，有向舍入改进常数。$V_3$ 与偶数层下界仍开放。 |
+| R.2.5.8.5.4.1.38 / PROVED | 认证实际线性筛常数 $C_b<6.109101$，改进完整五因子界为 $V_5<0.005343D_N$，并得完整三因子界 $V_3<4.1767D_N$。 | CHENODDGLOBAL §1–4。均为逐偶数独立上界；$V_3$ 常数仍过大，指向保留两素因子结构的 switching。 |
 
 ## 5. 暂缓节点及当前活跃节点的详细档案
 
@@ -907,6 +910,10 @@ $\rho$ 精确化为至多三个区间，并用 $\operatorname{Li}_2$ 原函数�
 完整五因子权，无需先完成超平方根多面体覆盖；已得逐偶数独立界
 $V_5<0.019021D_N$。五因子层已受控，下一步主攻 $V_3$ 或偶数层联合下界。
 
+**本轮续接（CHENODDGLOBAL）**：认证实际筛函数常数后，完整五因子界
+改进为 $V_5<0.005343D_N$；完整三因子粗筛界为 $V_3<4.1767D_N$，仍不足
+以闭合四层目标。下一步对 $V_3$ 保留 $q/r$ 的两素因子结构作 switching。
+
 ## 6. 当前路径与证明依赖
 
 当前路径（breadcrumb）：
@@ -1051,6 +1058,7 @@ Last updated:
 | 2026-12-13 | v1.71 | CHENV5POLY2 严格排除同入 $b$ 的第三候选，将全部直接可行域化为两个显式线性多面体；两个有理正余量见证证明两种排列均不可删除。 |
 | 2026-12-13 | v1.72 | CHENV5FIBER 沿 $\rho$ 精确消去两个多面体并解析积分三因子权，将直接覆盖常数的计算从五维降为四维；有限 QMC 更新为 $0.203583355\pm2.14\cdot10^{-6}$。 |
 | 2026-12-13 | v1.73 | CHENV5GLOBAL 发现缺口上筛可直接用于完整五因子权，证明逐偶数独立界 $V_5<0.019021D_N$；五因子层不再需要超平方根覆盖即可控制。 |
+| 2026-12-13 | v1.74 | CHENODDGLOBAL 认证 $s=87/16$ 处精确线性筛上函数，改进 $V_5<0.005343D_N$，并得 $V_3<4.1767D_N$；主攻点转为保留双端少因子结构的 switching。 |
 
 
 
