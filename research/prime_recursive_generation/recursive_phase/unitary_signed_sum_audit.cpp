@@ -58,6 +58,7 @@ int main(int argc, char** argv) {
     long double min_sector_relaxed_gap_ratio = 1e100L;
     int max_sector_relaxed_gap_n = 0, min_sector_relaxed_gap_n = 0;
     long long sector_relaxed_successes = 0;
+    long long endpoint_layer_mismatches = 0;
     int first = start + (start & 1);
     vector<int> targets;
     if (!sample_count) {
@@ -84,6 +85,7 @@ int main(int argc, char** argv) {
         long long gold = 0;
         long long twice_h1lambda_trunc = 0, h2lambda = 0;
         long long e0 = 0, e1 = 0, vplus = 0, vminus = 0;
+        std::array<long long, 6> endpoint_layers{};
         constexpr int sector_bins = 64;
         std::array<long long, sector_bins> sector_c{};
         auto sector_index = [n](int r) {
@@ -136,6 +138,8 @@ int main(int argc, char** argv) {
                         ++vminus;
                         ++sector_c[sector_index(r)];
                     }
+                    if (!prime[p] && bigomega[p] < 6)
+                        ++endpoint_layers[bigomega[p]];
                 }
             }
         }
@@ -148,6 +152,9 @@ int main(int argc, char** argv) {
             2 * e0 + e1 - vplus + vminus - 2 * gold;
         if (twice_hlambda_trunc != twice_q_minus_gold)
             ++liouville_decomposition_mismatches;
+        if (vplus != endpoint_layers[2] + endpoint_layers[4] ||
+            vminus != endpoint_layers[3] + endpoint_layers[5])
+            ++endpoint_layer_mismatches;
         long double singular = two_c2;
         int v = n;
         while (v > 1) {
@@ -256,5 +263,7 @@ int main(int argc, char** argv) {
          << (double)max_sector_relaxed_gap_ratio << " "
          << max_sector_relaxed_gap_n << "\n"
          << "sector_relaxed_successes " << sector_relaxed_successes
-         << " of " << total << "\n";
+         << " of " << total << "\n"
+         << "endpoint_layer_mismatches " << endpoint_layer_mismatches
+         << "\n";
 }
