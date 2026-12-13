@@ -1,4 +1,4 @@
-# Goldbach Research Tree — v1.58
+# Goldbach Research Tree — v1.59
 
 - 更新日期：2026-12-12
 - 状态：用户已确认层级编码方案；本文件为当前递归/振子研究主线的长期导航入口。
@@ -219,7 +219,8 @@ R 证明强哥德巴赫猜想 [OPEN]
                         ├── R.2.5.8.5.4.1.19 Chen 截断权半权系数的正主项障碍 [PROVED, restricted]
                         ├── R.2.5.8.5.4.1.20 Chen 截断权参数族的端点优化审计 [PROVED lemma + EXPERIMENT]
                         ├── R.2.5.8.5.4.1.21 Chen 分扇区截断权的局部主项障碍 [PROVED, restricted]
-                        └── R.2.5.8.5.4.1.22 Chen 分扇区权的定量降权预算 [PROVED, restricted]
+                        ├── R.2.5.8.5.4.1.22 Chen 分扇区权的定量降权预算 [PROVED, restricted]
+                        └── R.2.5.8.5.4.1.23 Chen 分扇区坏贡献集中性的乐观审计 [EXPERIMENT]
     └── R.2.6 低阶联合分布的非空性证书 [OPEN, PARKED]
         ├── R.2.6.1 精确低阶联合边缘推出共同幸存的抽象命题 [REFUTED]
         └── R.2.6.2 反模型阶数可增长至 c log log z [PROVED]
@@ -292,6 +293,7 @@ R.1 与 R.2 是根目标下的兄弟研究方向：振子存在性证明不依�
 | CHENTRUNCAUDIT2 | [Chen 截断权参数族的端点优化审计](chen_truncated_parameter_audit.md) · [有限复算](unitary_signed_sum_audit.cpp) | 本次提交 |
 | CHENSECTORWEIGHT | [Chen 分扇区截断权的局部主项障碍](chen_sector_weight_barrier.md) | 本次提交 |
 | CHENSECTORBUDGET | [Chen 分扇区权的定量降权预算](chen_sector_weight_budget.md) | 本次提交 |
+| CHENSECTORAUDIT | [Chen 分扇区坏贡献集中性的乐观审计](chen_sector_concentration_audit.md) · [有限复算](unitary_signed_sum_audit.cpp) | 本次提交 |
 | ROUGHSHIFT | [合数端点与短位移](goldbach_rough_shifts.md) · [复算](goldbach_audit.py) | 69a796d |
 | ENERGY | [SMOOTH_OSCILLATOR_DERIVATIVE_ENERGY.md](SMOOTH_OSCILLATOR_DERIVATIVE_ENERGY.md) | 893341b |
 | CURV | [SMOOTH_OSCILLATOR_POINTWISE_DERIVATIVES.md](SMOOTH_OSCILLATOR_POINTWISE_DERIVATIVES.md) | c9a69e1 |
@@ -526,6 +528,7 @@ R.1 与 R.2 是根目标下的兄弟研究方向：振子存在性证明不依�
 | R.2.5.8.5.4.1.20 / PROVED lemma + EXPERIMENT | 对固定 $N$，$K(t)D_N-Q_{t,N}$ 关于 $t$ 仿射，最优参数必在端点；乐观上包络的全部有限样本仍为负。 | CHENTRUNCAUDIT2 §1–3。端点引理严格；跨尺度表格不外推。 |
 | R.2.5.8.5.4.1.21 / PROVED, restricted | 分扇区权的主项泛函为 $A-J+\int t(x)(j-4v)$，且局部核 $j(x)-4v(x)$ 在整个中等因子区间严格为正。 | CHENSECTORWEIGHT §1–4。只排除不付主项代价的扇区降权；未控制扇区奇偶差。 |
 | R.2.5.8.5.4.1.22 / PROVED, restricted | 局部核统一满足 $j-4v>12$；正主项迫使总降权积分小于 $0.030829$。 | CHENSECTORBUDGET §1–3。最多完全关闭约 $25.55\%$ 的指数区间；仍未证明坏贡献集中。 |
+| R.2.5.8.5.4.1.23 / EXPERIMENT | 允许每个 $N$ 选择最优小扇区、免除主项损失并使用主项上包络；$N\ge10^5$ 的固定种子样本仍无成功值。 | CHENSECTORAUDIT §1–3。有限浮点实验，不作渐近否定。 |
 
 ## 5. 暂缓节点及当前活跃节点的详细档案
 
@@ -839,7 +842,7 @@ C(N)\ge f(N),\qquad B(N)\le g(N),\qquad f(N)>g(N).
 
 **父节点** R.2.5.8.5.4。固定一个素数端点，将另一端的每个合数唯一分配给最先删除它的素因子。目标是在不输入最终素数对数量的条件下，比较线性筛的前缀下界和合数计数的逐点上界。检查短位移和同余类是否能排除单个异常值。若只能处理几乎所有位移，保留逐点目标，不将平均外推至中心。
 
-**结果与返回条件** 见 ROUGHSHIFT §2–6。JOINTRES 说明典型类不提供独立放大。STAGED 把充分目标放宽至 C_N ≤ 1.275 Z_N。SECTORS 将另一截止下的问题缩至二、三因子合数。PARITYBLOCK 排除了只靠指定单端分布和分层上界的推理。PARITYOPT 将独立的带符号和目标提高到 0.3697 D_N。UNITARY 证明可在 o(D_N) 误差内改用单位 Möbius 符号。UNITARYNO 证明现有逐点四分解与粗数支持完全不相交。UNITARYAUDIT 说明 0.36 不是有限组合恒等式。CHENSLOPE 与 CHENSECTOR2 排除线性斜率及第二交换区域改进。CHENTRUNC 以非线性截断消去高因子层，但显式剥离隐藏的 $-G_N$ 后，独立目标在全部有限样本中远高于阈值，故不作为独立上界主线。CHENTRUNCAUDIT 修正其独立量分解：必须保留半权层 $E_{1,N}/2$；旧实验直接计算完整量，数值结论不变。CHENTRUNCPARAM 进一步证明在权族 $(1,t,0)$ 中保持正筛主项要求 $t>0.4481564$，故调低半权系数最多约 10.4%，不能消去该层。CHENTRUNCAUDIT2 证明固定 $N$ 的统一参数优化只有端点；即便用主项上包络和扩大参数区间，全部有限样本仍失败。CHENSECTORWEIGHT 允许按中等因子指数分扇区，证明局部主项收益核处处为正，故任何扇区降权都必须支付主项代价。CHENSECTORBUDGET 将核下界量化为 $j-4v>12$，正主项只允许总降权积分小于 $0.030829$。下一步必须获得坏贡献集中于极窄固定扇区的逐点信息，不能借用 $G_N$ 正性。 
+**结果与返回条件** 见 ROUGHSHIFT §2–6。JOINTRES 说明典型类不提供独立放大。STAGED 把充分目标放宽至 C_N ≤ 1.275 Z_N。SECTORS 将另一截止下的问题缩至二、三因子合数。PARITYBLOCK 排除了只靠指定单端分布和分层上界的推理。PARITYOPT 将独立的带符号和目标提高到 0.3697 D_N。UNITARY 证明可在 o(D_N) 误差内改用单位 Möbius 符号。UNITARYNO 证明现有逐点四分解与粗数支持完全不相交。UNITARYAUDIT 说明 0.36 不是有限组合恒等式。CHENSLOPE 与 CHENSECTOR2 排除线性斜率及第二交换区域改进。CHENTRUNC 以非线性截断消去高因子层，但显式剥离隐藏的 $-G_N$ 后，独立目标在全部有限样本中远高于阈值，故不作为独立上界主线。CHENTRUNCAUDIT 修正其独立量分解：必须保留半权层 $E_{1,N}/2$；旧实验直接计算完整量，数值结论不变。CHENTRUNCPARAM 进一步证明在权族 $(1,t,0)$ 中保持正筛主项要求 $t>0.4481564$，故调低半权系数最多约 10.4%，不能消去该层。CHENTRUNCAUDIT2 证明固定 $N$ 的统一参数优化只有端点；即便用主项上包络和扩大参数区间，全部有限样本仍失败。CHENSECTORWEIGHT 允许按中等因子指数分扇区，证明局部主项收益核处处为正，故任何扇区降权都必须支付主项代价。CHENSECTORBUDGET 将核下界量化为 $j-4v>12$，正主项只允许总降权积分小于 $0.030829$。CHENSECTORAUDIT 进一步允许每个 $N$ 自选最优小扇区、免除主项损失并使用主项上包络，但高尺度有限样本仍全部失败。固定分扇区权暂不作为主攻方向；下一步须直接制造逐点奇偶抵消或更换独立量结构。 
 
 ## 6. 当前路径与证明依赖
 
@@ -970,6 +973,7 @@ Last updated:
 | 2026-12-13 | v1.56 | CHENTRUNCAUDIT2 证明固定目标的参数优化只需检查端点；乐观放宽下跨尺度有限样本仍无成功参数。 |
 | 2026-12-13 | v1.57 | CHENSECTORWEIGHT 推导分扇区主项泛函并证明局部收益核处处为正：任何扇区降权都严格损失主项。 |
 | 2026-12-13 | v1.58 | CHENSECTORBUDGET 证明局部核统一大于 12，并把保持正主项的总降权预算压到 0.030829。 |
+| 2026-12-13 | v1.59 | CHENSECTORAUDIT 在依赖 $N$ 的乐观扇区放宽下复算：高尺度样本仍无成功参数，固定扇区路线缺乏数据支持。 |
 
 
 

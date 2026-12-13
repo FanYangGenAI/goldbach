@@ -1,4 +1,5 @@
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <cstdint>
 #include <iomanip>
@@ -53,6 +54,10 @@ int main(int argc, char** argv) {
     long double min_optimistic_gap_ratio = 1e100L;
     int max_optimistic_gap_n = 0, min_optimistic_gap_n = 0;
     long long optimistic_successes = 0;
+    long double max_sector_relaxed_gap_ratio = -1e100L;
+    long double min_sector_relaxed_gap_ratio = 1e100L;
+    int max_sector_relaxed_gap_n = 0, min_sector_relaxed_gap_n = 0;
+    long long sector_relaxed_successes = 0;
     int first = start + (start & 1);
     vector<int> targets;
     if (!sample_count) {
@@ -79,16 +84,26 @@ int main(int argc, char** argv) {
         long long gold = 0;
         long long twice_h1lambda_trunc = 0, h2lambda = 0;
         long long e0 = 0, e1 = 0, vplus = 0, vminus = 0;
+        constexpr int sector_bins = 64;
+        std::array<long long, sector_bins> sector_c{};
+        auto sector_index = [n](int r) {
+            const long double b0 = 8.0L / 87.0L;
+            const long double c0 = 1.0L / 3.0L;
+            long double x = std::log((long double)r) / std::log((long double)n);
+            int k = (int)((x - b0) * sector_bins / (c0 - b0));
+            return std::max(0, std::min(sector_bins - 1, k));
+        };
         int lo = 2 * n / 5 + 1, hi = 3 * n / 5;
         for (int q = lo; q <= hi; ++q) {
             int p = n - q;
             if (prime[p] && prime[q]) ++gold;
             if (spf[q] <= y) continue;
             if (prime[p]) {
-                int a = 0, v = q;
+                int a = 0, v = q, medium_prime = 0;
                 while (v > 1) {
                     int r = spf[v];
-                    if ((long double)r > y && (long double)r <= c) ++a;
+                    if ((long double)r > y && (long double)r <= c)
+                        ++a, medium_prime = r;
                     v /= r;
                 }
                 twice_h1g += (2 - a) * unitary[q];
@@ -98,7 +113,10 @@ int main(int argc, char** argv) {
                     twice_h1lambda_trunc += (2 - a) * lambda_q;
                     if (bigomega[q] == 2) {
                         if (a == 0) ++e0;
-                        if (a == 1) ++e1;
+                        if (a == 1) {
+                            ++e1;
+                            ++sector_c[sector_index(medium_prime)];
+                        }
                     }
                 }
             }
@@ -110,8 +128,14 @@ int main(int argc, char** argv) {
                     h2g += unitary[p];
                     int lambda_p = (bigomega[p] & 1) ? -1 : 1;
                     h2lambda += lambda_p;
-                    if (!prime[p] && lambda_p > 0) ++vplus;
-                    if (!prime[p] && lambda_p < 0) ++vminus;
+                    if (!prime[p] && lambda_p > 0) {
+                        ++vplus;
+                        --sector_c[sector_index(r)];
+                    }
+                    if (!prime[p] && lambda_p < 0) {
+                        ++vminus;
+                        ++sector_c[sector_index(r)];
+                    }
                 }
             }
         }
@@ -152,6 +176,31 @@ int main(int argc, char** argv) {
             min_optimistic_gap_ratio = optimistic_gap_ratio,
             min_optimistic_gap_n = n;
         if (optimistic_gap_ratio > 0) ++optimistic_successes;
+        // A deliberately stronger relaxation: choose, separately for each N,
+        // the 16 most favorable of 64 equal exponent bins plus 0.3478875 of
+        // the next bin, set their weight to zero, and charge no main-term
+        // loss.  This uses the full rigorous width budget from the sector
+        // note, while allowing an unrealistically targeted fractional bin.
+        auto sorted_sector_c = sector_c;
+        std::sort(sorted_sector_c.begin(), sorted_sector_c.end(),
+                  std::greater<long long>());
+        long double removable = 0;
+        for (int k = 0; k < 16 && sorted_sector_c[k] > 0; ++k)
+            removable += sorted_sector_c[k];
+        if (sorted_sector_c[16] > 0)
+            removable += 0.347887539842173L * sorted_sector_c[16];
+        const long double relaxed_q =
+            e0 + 0.5L * (e1 - vplus + vminus - removable);
+        const long double K_half_upper = 0.369941420621429L;
+        const long double sector_relaxed_gap_ratio =
+            K_half_upper - relaxed_q / dn;
+        if (sector_relaxed_gap_ratio > max_sector_relaxed_gap_ratio)
+            max_sector_relaxed_gap_ratio = sector_relaxed_gap_ratio,
+            max_sector_relaxed_gap_n = n;
+        if (sector_relaxed_gap_ratio < min_sector_relaxed_gap_ratio)
+            min_sector_relaxed_gap_ratio = sector_relaxed_gap_ratio,
+            min_sector_relaxed_gap_n = n;
+        if (sector_relaxed_gap_ratio > 0) ++sector_relaxed_successes;
         long double ratio = hg / dn;
         long double trunc_ratio = hg_trunc / dn;
         long double independent_ratio = (hg_trunc + gold) / dn;
@@ -200,5 +249,12 @@ int main(int argc, char** argv) {
          << " " << (double)max_optimistic_gap_ratio << " "
          << max_optimistic_gap_n << "\n"
          << "optimistic_parameter_successes " << optimistic_successes
+         << " of " << total << "\n"
+         << "sector_relaxed_gap_ratio_range "
+         << (double)min_sector_relaxed_gap_ratio << " "
+         << min_sector_relaxed_gap_n << " "
+         << (double)max_sector_relaxed_gap_ratio << " "
+         << max_sector_relaxed_gap_n << "\n"
+         << "sector_relaxed_successes " << sector_relaxed_successes
          << " of " << total << "\n";
 }
