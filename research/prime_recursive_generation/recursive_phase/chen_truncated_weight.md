@@ -66,12 +66,14 @@ $G_N>0.00485D_N$。这一步没有使用 $G_N>0$。
 
 ## 2　显式分离隐藏的 Goldbach 项
 
-令 $E_N$ 数 $N-q$ 为素数且 $q$ 恰为两个大于 $N^{1/3}$ 的素因子之积的
+令 $E_{0,N}$ 数 $N-q$ 为素数且 $q$ 恰为两个大于 $N^{1/3}$ 的素因子
+之积的位置；令 $E_{1,N}$ 数 $N-q$ 为素数，且 $q$ 为一个
+$(N^{8/87},N^{1/3}]$ 中的素因子与一个大于 $N^{1/3}$ 的素因子之积的
 位置。把 $\mathcal V$ 中的合数端点 $p=N-q$ 按 Liouville 符号分为
 $V_+$ 和 $V_-$。则
 
 $$
-\widetilde H_1=E_N-G_N-\frac12B,qquad
+\widetilde H_1=E_{0,N}+\frac12E_{1,N}-G_N-\frac12B,\qquad
 H_2=-B+V_+-V_-.
 $$
 
@@ -79,10 +81,14 @@ $$
 
 $$
 \widetilde H
-=Q_N-G_N,qquad
-Q_N=E_N-\frac12V_++\frac12V_-.
+=Q_N-G_N,\qquad
+Q_N=E_{0,N}+\frac12E_{1,N}-\frac12V_++\frac12V_-.
 \tag{5}
 $$
+
+原版式 (5) 漏写了 $E_{1,N}/2$；实验程序计算的是
+$\widetilde H+G_N$，所以数值表没有漏项，但原来的文字分解不成立。详见
+[分解审计](chen_truncated_decomposition_audit.md)。
 
 $Q_N$ 不含 Goldbach 素数对。由 (4)，一个真正独立且充分的目标是
 

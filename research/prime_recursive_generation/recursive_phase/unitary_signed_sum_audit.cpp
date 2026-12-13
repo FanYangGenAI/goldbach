@@ -48,6 +48,7 @@ int main(int argc, char** argv) {
     long double independent_min_ratio = 1e100L;
     int independent_max_n = 0, independent_min_n = 0;
     long long independent_violations = 0;
+    long long liouville_decomposition_mismatches = 0;
     int first = start + (start & 1);
     vector<int> targets;
     if (!sample_count) {
@@ -72,6 +73,8 @@ int main(int argc, char** argv) {
         const long double z = std::pow((long double)n, 1.0L / 6.0L);
         long long twice_h1g = 0, twice_h1g_trunc = 0, h2g = 0;
         long long gold = 0;
+        long long twice_h1lambda_trunc = 0, h2lambda = 0;
+        long long e0 = 0, e1 = 0, vplus = 0, vminus = 0;
         int lo = 2 * n / 5 + 1, hi = 3 * n / 5;
         for (int q = lo; q <= hi; ++q) {
             int p = n - q;
@@ -86,18 +89,37 @@ int main(int argc, char** argv) {
                 }
                 twice_h1g += (2 - a) * unitary[q];
                 if (a <= 1) twice_h1g_trunc += (2 - a) * unitary[q];
+                if (a <= 1) {
+                    int lambda_q = (bigomega[q] & 1) ? -1 : 1;
+                    twice_h1lambda_trunc += (2 - a) * lambda_q;
+                    if (bigomega[q] == 2) {
+                        if (a == 0) ++e0;
+                        if (a == 1) ++e1;
+                    }
+                }
             }
             if (bigomega[q] == 3) {
                 int r = spf[q], v = q / r;
                 int s = spf[v];
                 if ((long double)r > y && (long double)r <= c &&
-                    (long double)s > c && (long double)spf[p] > z)
+                    (long double)s > c && (long double)spf[p] > z) {
                     h2g += unitary[p];
+                    int lambda_p = (bigomega[p] & 1) ? -1 : 1;
+                    h2lambda += lambda_p;
+                    if (!prime[p] && lambda_p > 0) ++vplus;
+                    if (!prime[p] && lambda_p < 0) ++vminus;
+                }
             }
         }
         const long double hg = 0.5L * twice_h1g - 0.5L * h2g;
         const long double hg_trunc =
             0.5L * twice_h1g_trunc - 0.5L * h2g;
+        const long long twice_hlambda_trunc =
+            twice_h1lambda_trunc - h2lambda;
+        const long long twice_q_minus_gold =
+            2 * e0 + e1 - vplus + vminus - 2 * gold;
+        if (twice_hlambda_trunc != twice_q_minus_gold)
+            ++liouville_decomposition_mismatches;
         long double singular = two_c2;
         int v = n;
         while (v > 1) {
@@ -146,5 +168,7 @@ int main(int argc, char** argv) {
          << "independent_min_over_D " << (double)independent_min_ratio
          << " at_N " << independent_min_n << "\n"
          << "independent_violations_of_0.36 " << independent_violations
-         << " of " << total << "\n";
+         << " of " << total << "\n"
+         << "liouville_decomposition_mismatches "
+         << liouville_decomposition_mismatches << "\n";
 }
