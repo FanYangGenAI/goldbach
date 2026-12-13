@@ -64,7 +64,7 @@ def feasible_full(first_three: np.ndarray, rho: np.ndarray,
 
 def feasible_reduced(first_three: np.ndarray, rho: np.ndarray,
                      margin: float) -> np.ndarray:
-    """Test only the three undominated assignments from the reduction lemma."""
+    """Test only the two essential split assignments from the reduction lemma."""
     covered = np.zeros(len(rho), dtype=bool)
     eligible = first_three <= (rho - margin)[:, None]
     for index in range(3):
@@ -75,7 +75,7 @@ def feasible_reduced(first_three: np.ndarray, rho: np.ndarray,
         u = first_three[:, index]
         y = first_three[:, others[0]]
         z = first_three[:, others[1]]
-        candidates = ((y + z, np.zeros(len(rho))), (y, z), (z, y))
+        candidates = ((y, z), (z, y))
         for v, w in candidates:
             covered |= active & satisfies(u, v, w, rho, margin)
     return covered
@@ -94,7 +94,7 @@ def one_run(power: int, seed: int, margin: float) -> tuple[float, float, np.ndar
     full = feasible_full(exponents[:, :3], rho, margin)
     reduced = feasible_reduced(exponents[:, :3], rho, margin)
     if not np.array_equal(full, reduced):
-        raise AssertionError("three-candidate reduction disagrees with 27 assignments")
+        raise AssertionError("two-candidate reduction disagrees with 27 assignments")
     covered = reduced & main
     p_weight = 1.0 / np.prod(exponents, axis=1)
     q_weight = np.log(2.0 - 3.0 * rho) / (rho * (1.0 - rho))
