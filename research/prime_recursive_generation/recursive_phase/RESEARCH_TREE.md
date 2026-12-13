@@ -1,4 +1,4 @@
-# Goldbach Research Tree — v1.71
+# Goldbach Research Tree — v1.72
 
 - 更新日期：2026-12-12
 - 状态：用户已确认层级编码方案；本文件为当前递归/振子研究主线的长期导航入口。
@@ -232,7 +232,8 @@ R 证明强哥德巴赫猜想 [OPEN]
                         ├── R.2.5.8.5.4.1.32 五因子主体的显式三卷积分解：可用核心与反例 [PROVED applicability audit]
                         ├── R.2.5.8.5.4.1.33 直接三卷积分组的全域窗口与覆盖审计 [PROVED necessary window + EXPERIMENT]
                         ├── R.2.5.8.5.4.1.34 直接三卷积分组的精确投影与三候选归约 [PROVED]
-                        └── R.2.5.8.5.4.1.35 直接三卷积分组的双多面体精确归约 [PROVED]
+                        ├── R.2.5.8.5.4.1.35 直接三卷积分组的双多面体精确归约 [PROVED]
+                        └── R.2.5.8.5.4.1.36 双多面体的精确 rho 纤维消元 [PROVED analytic reduction + EXPERIMENT]
     └── R.2.6 低阶联合分布的非空性证书 [OPEN, PARKED]
         ├── R.2.6.1 精确低阶联合边缘推出共同幸存的抽象命题 [REFUTED]
         └── R.2.6.2 反模型阶数可增长至 c log log z [PROVED]
@@ -318,6 +319,7 @@ R.1 与 R.2 是根目标下的兄弟研究方向：振子存在性证明不依�
 | CHENV5COVER | [直接三卷积分组的全域窗口与覆盖审计](chen_v5_factorization_coverage_audit.md) · [QMC 复算](chen_v5_factorization_coverage.py) | 本次提交 |
 | CHENV5REDUCE | [直接三卷积分组的精确投影与三候选归约](chen_v5_factorization_exact_projection.md) · [等价性复算](chen_v5_factorization_coverage.py) | 本次提交 |
 | CHENV5POLY2 | [直接三卷积分组的双多面体精确归约](chen_v5_two_polytope_reduction.md) · [双算法复算](chen_v5_factorization_coverage.py) | 本次提交 |
+| CHENV5FIBER | [双多面体的精确 rho 纤维消元](chen_v5_rho_fiber_reduction.md) · [解析纤维复算](chen_v5_fiber_integral.py) | 本次提交 |
 | ROUGHSHIFT | [合数端点与短位移](goldbach_rough_shifts.md) · [复算](goldbach_audit.py) | 69a796d |
 | ENERGY | [SMOOTH_OSCILLATOR_DERIVATIVE_ENERGY.md](SMOOTH_OSCILLATOR_DERIVATIVE_ENERGY.md) | 893341b |
 | CURV | [SMOOTH_OSCILLATOR_POINTWISE_DERIVATIVES.md](SMOOTH_OSCILLATOR_POINTWISE_DERIVATIVES.md) | c9a69e1 |
@@ -565,6 +567,7 @@ R.1 与 R.2 是根目标下的兄弟研究方向：振子存在性证明不依�
 | R.2.5.8.5.4.1.33 / PROVED necessary window + EXPERIMENT | 枚举全部 27 种直接分组，证明可行必有 $1/6<\rho<1/4$；按主体自然权的 QMC 覆盖约 $20.36\%$。 | CHENV5COVER §1–4。窗口定理严格；覆盖率仅为有限数值证据。外带 $[8/87,1/6]\cup[1/4,1/3)$ 必须 switching 或重新展开。 |
 | R.2.5.8.5.4.1.34 / PROVED | 对固定三因子块，27 种分配严格等价于以最大合格因子作 $u$ 的三个候选；可行域在 $\rho$ 轴上的投影恰为 $(1/6,1/4)$。 | CHENV5REDUCE §1–4。纯线性结构定理并经双算法复算；没有给出整数端点分布或 $V_5$ 主体上界。 |
 | R.2.5.8.5.4.1.35 / PROVED | 排除“余下两因子同入 $b$”候选；全部 27 分配精确等价于两个线性多面体，并以有理正余量见证证明二者都必要。 | CHENV5POLY2 §1–5。严格结构化工具适用域；尚缺多面体积分、dyadic 求和和逐偶数 $V_5$ 上界。 |
+| R.2.5.8.5.4.1.36 / PROVED analytic reduction + EXPERIMENT | 固定前三个五因子指数后，全部直接可行 $\rho$ 精确化为至多三个显式区间；以 $\operatorname{Li}_2$ 原函数解析积分端点权，将自然积分从五维降至四维。 | CHENV5FIBER §1–5。区间公式与原函数严格；$20.3583\%$ 仍为有限 QMC。尚缺四维认证积分和分布余项求和。 |
 
 ## 5. 暂缓节点及当前活跃节点的详细档案
 
@@ -893,6 +896,10 @@ $(1/6,1/4)$ 已由必要窗口升级为五因子主体可行支撑的精确 $\rh
 适用域只剩两个显式线性多面体；两个有理正余量点证明二者都不可删除。
 下一步分别作严格积分、dyadic 求和与逐偶数余项控制。
 
+**本轮续接（CHENV5FIBER）**：固定前三因子后，两个多面体的可行
+$\rho$ 精确化为至多三个区间，并用 $\operatorname{Li}_2$ 原函数解析消元；
+自然积分由五维降至四维。下一步构造四维有向区间界并隔离边界层。
+
 ## 6. 当前路径与证明依赖
 
 当前路径（breadcrumb）：
@@ -1035,6 +1042,7 @@ Last updated:
 | 2026-12-13 | v1.69 | CHENV5COVER 枚举全部 27 种自然分组，证明直接底层卷积机制必限于 $1/6<\rho<1/4$；QMC 加权覆盖约 $20.36\%$，将 switching 必须处理的两个完整外带精确定位。 |
 | 2026-12-13 | v1.70 | CHENV5REDUCE 将 27 种直接分配无损归约为三个支配候选，并证明 $(1/6,1/4)$ 不仅必要而且是五因子主体可行支撑的精确 $\rho$ 投影。 |
 | 2026-12-13 | v1.71 | CHENV5POLY2 严格排除同入 $b$ 的第三候选，将全部直接可行域化为两个显式线性多面体；两个有理正余量见证证明两种排列均不可删除。 |
+| 2026-12-13 | v1.72 | CHENV5FIBER 沿 $\rho$ 精确消去两个多面体并解析积分三因子权，将直接覆盖常数的计算从五维降为四维；有限 QMC 更新为 $0.203583355\pm2.14\cdot10^{-6}$。 |
 
 
 
