@@ -52,7 +52,7 @@ $$
 其中平衡五因子区有 $s_i=N^{1/5+o(1)}$，故
 
 $$
-Q=N^{3/5+o(1)},\qquad d\asymp Q,qquad
+Q=N^{3/5+o(1)},\qquad d\asymp Q,\qquad
 s_i=Q^{1/3+o(1)}.                                \tag{2}
 $$
 
@@ -60,7 +60,7 @@ $$
 平衡子块满足
 
 $$
-s_i<Q^{1/2-\eta},qquad s_is_j>Q^{1/2+\eta}quad(i\ne j),
+s_i<Q^{1/2-\eta},\qquad s_is_j>Q^{1/2+\eta}\quad(i\ne j),
 \qquad d\asymp Q.                                \tag{3}
 $$
 
