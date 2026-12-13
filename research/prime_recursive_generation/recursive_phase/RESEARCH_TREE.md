@@ -1,4 +1,4 @@
-# Goldbach Research Tree — v1.64
+# Goldbach Research Tree — v1.65
 
 - 更新日期：2026-12-12
 - 状态：用户已确认层级编码方案；本文件为当前递归/振子研究主线的长期导航入口。
@@ -225,7 +225,8 @@ R 证明强哥德巴赫猜想 [OPEN]
                         ├── R.2.5.8.5.4.1.25 五因子交换端点的几何非稀薄性 [PROVED, restricted]
                         ├── R.2.5.8.5.4.1.26 五因子交换端点的分布水平障碍 [PROVED, restricted]
                         ├── R.2.5.8.5.4.1.27 超平方根分布结果对五因子层的适用性审计 [CORRECTED audit]
-                        └── R.2.5.8.5.4.1.28 五因子层的 Type II 系数覆盖与剩余假设 [PROVED decomposition / OPEN application]
+                        ├── R.2.5.8.5.4.1.28 五因子层的 Type II 系数覆盖与剩余假设 [PROVED decomposition / OPEN application]
+                        └── R.2.5.8.5.4.1.29 五因子层模权的可因子化支持障碍与一致水平缺口 [PROVED, restricted]
     └── R.2.6 低阶联合分布的非空性证书 [OPEN, PARKED]
         ├── R.2.6.1 精确低阶联合边缘推出共同幸存的抽象命题 [REFUTED]
         └── R.2.6.2 反模型阶数可增长至 c log log z [PROVED]
@@ -304,6 +305,7 @@ R.1 与 R.2 是根目标下的兄弟研究方向：振子存在性证明不依�
 | CHENV5LEVEL | [五因子交换端点的分布水平障碍](chen_v5_level_barrier.md) | 本次提交 |
 | CHENV5LIT | [超平方根分布结果对五因子层的适用性审计](chen_v5_superlevel_literature_audit.md) | 本次提交 |
 | CHENV5TYPEII | [五因子层的 Type II 系数覆盖与剩余假设](chen_v5_typeii_partial_coverage.md) | 本次提交 |
+| CHENV5FACT | [五因子层模权的可因子化支持障碍与一致水平缺口](chen_v5_factorability_obstruction.md) | 本次提交 |
 | ROUGHSHIFT | [合数端点与短位移](goldbach_rough_shifts.md) · [复算](goldbach_audit.py) | 69a796d |
 | ENERGY | [SMOOTH_OSCILLATOR_DERIVATIVE_ENERGY.md](SMOOTH_OSCILLATOR_DERIVATIVE_ENERGY.md) | 893341b |
 | CURV | [SMOOTH_OSCILLATOR_POINTWISE_DERIVATIVES.md](SMOOTH_OSCILLATOR_POINTWISE_DERIVATIVES.md) | c9a69e1 |
@@ -544,6 +546,7 @@ R.1 与 R.2 是根目标下的兄弟研究方向：振子存在性证明不依�
 | R.2.5.8.5.4.1.26 / PROVED, restricted | 直接识别 $V_5$ 的第三次 Buchstab 暴露需要模数至 $N^{3/5}$；当前三因子序列仅有 $\theta<1/2$ 分布。 | CHENV5LEVEL §1–4。只限制当前直接模数法；新 switching 或双端相关仍可能绕过。 |
 | R.2.5.8.5.4.1.27 / CORRECTED audit | 最终超平方根主定理不能直接移植到受限 $P_3$；但以单个素数变量长度排除一般卷积命题的理由过强。 | CHENV5LIT §1–4；由下一节点收紧。 |
 | R.2.5.8.5.4.1.28 / PROVED decomposition, OPEN application | dyadic $P_3$ 块可写成除数有界双线性卷积；$r\in[N^{1/10},N^{1/3}]$ 匹配 Maynard Prop. 5.1 的系数区间。 | CHENV5TYPEII §1–3。尚缺模权三重良好可因子化与增长余类一致性；小因子带宽为 $7/870$。 |
+| R.2.5.8.5.4.1.29 / PROVED, restricted | 平衡三素因子自然模权违反良好可因子化的必要支持条件；增长余类一致水平 $153/256$ 距 $3/5$ 差 $3/1280$。 | CHENV5FACT §1–4。只排除自然权原样调用现成定理；精细 support factorization、switching 或直接带符号估计仍开放。 |
 
 ## 5. 暂缓节点及当前活跃节点的详细档案
 
@@ -857,7 +860,7 @@ C(N)\ge f(N),\qquad B(N)\le g(N),\qquad f(N)>g(N).
 
 **父节点** R.2.5.8.5.4。固定一个素数端点，将另一端的每个合数唯一分配给最先删除它的素因子。目标是在不输入最终素数对数量的条件下，比较线性筛的前缀下界和合数计数的逐点上界。检查短位移和同余类是否能排除单个异常值。若只能处理几乎所有位移，保留逐点目标，不将平均外推至中心。
 
-**结果与返回条件** 见 ROUGHSHIFT §2–6。JOINTRES 说明典型类不提供独立放大。STAGED 把充分目标放宽至 C_N ≤ 1.275 Z_N。SECTORS 将另一截止下的问题缩至二、三因子合数。PARITYBLOCK 排除了只靠指定单端分布和分层上界的推理。PARITYOPT 将独立的带符号和目标提高到 0.3697 D_N。UNITARY 证明可在 o(D_N) 误差内改用单位 Möbius 符号。UNITARYNO 证明现有逐点四分解与粗数支持完全不相交。UNITARYAUDIT 说明 0.36 不是有限组合恒等式。CHENSLOPE 与 CHENSECTOR2 排除线性斜率及第二交换区域改进。CHENTRUNC 以非线性截断消去高因子层，但显式剥离隐藏的 $-G_N$ 后，独立目标在全部有限样本中远高于阈值，故不作为独立上界主线。CHENTRUNCAUDIT 修正其独立量分解：必须保留半权层 $E_{1,N}/2$；旧实验直接计算完整量，数值结论不变。CHENTRUNCPARAM 进一步证明在权族 $(1,t,0)$ 中保持正筛主项要求 $t>0.4481564$，故调低半权系数最多约 10.4%，不能消去该层。CHENTRUNCAUDIT2 证明固定 $N$ 的统一参数优化只有端点；即便用主项上包络和扩大参数区间，全部有限样本仍失败。CHENSECTORWEIGHT 允许按中等因子指数分扇区，证明局部主项收益核处处为正，故任何扇区降权都必须支付主项代价。CHENSECTORBUDGET 将核下界量化为 $j-4v>12$，正主项只允许总降权积分小于 $0.030829$。CHENSECTORAUDIT 进一步允许每个 $N$ 自选最优小扇区、免除主项损失并使用主项上包络，但高尺度有限样本仍全部失败。CHEN4LAYERS 将交换端点严格压缩为 $V_2-V_3+V_4-V_5$，当前独立目标等价于四层不等式；低阶矩方法必须显式处理 $V_5$。CHENV5GEOM 证明五因子单端集合有 $\gg N/\log N$ 个，故不能靠指数区域狭窄把 $V_5$ 视为 $o(D_N)$。CHENV5LEVEL 进一步定位直接 Buchstab 法的水平缺口：平衡区第三个因子要求模数约 $N^{3/5}$，超过当前 $\theta<1/2$。CHENV5LIT 排除直接套用最终素数分布主定理，但其以单素数变量长度否定一般卷积工具的理由已修正。CHENV5TYPEII 将 dyadic $P_3$ 块写成 Maynard Proposition 5.1 型双线性系数，并覆盖最小因子指数 $[1/10,1/3]$；当前精确返回条件缩为证明 Buchstab 模权的三重良好可因子化/精细 support factorization、采用增长余类一致版本，并处理宽度 $7/870$ 的小因子带。 
+**结果与返回条件** 见 ROUGHSHIFT §2–6。JOINTRES 说明典型类不提供独立放大。STAGED 把充分目标放宽至 C_N ≤ 1.275 Z_N。SECTORS 将另一截止下的问题缩至二、三因子合数。PARITYBLOCK 排除了只靠指定单端分布和分层上界的推理。PARITYOPT 将独立的带符号和目标提高到 0.3697 D_N。UNITARY 证明可在 o(D_N) 误差内改用单位 Möbius 符号。UNITARYNO 证明现有逐点四分解与粗数支持完全不相交。UNITARYAUDIT 说明 0.36 不是有限组合恒等式。CHENSLOPE 与 CHENSECTOR2 排除线性斜率及第二交换区域改进。CHENTRUNC 以非线性截断消去高因子层，但显式剥离隐藏的 $-G_N$ 后，独立目标在全部有限样本中远高于阈值，故不作为独立上界主线。CHENTRUNCAUDIT 修正其独立量分解：必须保留半权层 $E_{1,N}/2$；旧实验直接计算完整量，数值结论不变。CHENTRUNCPARAM 进一步证明在权族 $(1,t,0)$ 中保持正筛主项要求 $t>0.4481564$，故调低半权系数最多约 10.4%，不能消去该层。CHENTRUNCAUDIT2 证明固定 $N$ 的统一参数优化只有端点；即便用主项上包络和扩大参数区间，全部有限样本仍失败。CHENSECTORWEIGHT 允许按中等因子指数分扇区，证明局部主项收益核处处为正，故任何扇区降权都必须支付主项代价。CHENSECTORBUDGET 将核下界量化为 $j-4v>12$，正主项只允许总降权积分小于 $0.030829$。CHENSECTORAUDIT 进一步允许每个 $N$ 自选最优小扇区、免除主项损失并使用主项上包络，但高尺度有限样本仍全部失败。CHEN4LAYERS 将交换端点严格压缩为 $V_2-V_3+V_4-V_5$，当前独立目标等价于四层不等式；低阶矩方法必须显式处理 $V_5$。CHENV5GEOM 证明五因子单端集合有 $\gg N/\log N$ 个，故不能靠指数区域狭窄把 $V_5$ 视为 $o(D_N)$。CHENV5LEVEL 进一步定位直接 Buchstab 法的水平缺口：平衡区第三个因子要求模数约 $N^{3/5}$，超过当前 $\theta<1/2$。CHENV5LIT 排除直接套用最终素数分布主定理，但其以单素数变量长度否定一般卷积工具的理由已修正。CHENV5TYPEII 将 dyadic $P_3$ 块写成 Maynard Proposition 5.1 型双线性系数，并覆盖最小因子指数 $[1/10,1/3]$。CHENV5FACT 证明自然平衡三素因子模权违反良好可因子化的支持必要条件；同时，增长余类一致水平 $153/256$ 仍比 $3/5$ 少 $3/1280$，且遗漏区有正指数体积。直接路线须改用精细 support factorization 并补齐该水平缺口，或 switching/直接控制带符号四层组合。 
 
 ## 6. 当前路径与证明依赖
 
@@ -994,6 +997,7 @@ Last updated:
 | 2026-12-13 | v1.62 | CHENV5LEVEL 定位五因子层的精确水平缺口：第三个因子需 $N^{3/5}$ 模数，而现有输入止于平方根以下。 |
 | 2026-12-13 | v1.63 | CHENV5LIT 审计现有 $3/5$、$66/107$ 定理的假设，排除将素数分布结果直接移植到受限三素因子序列。 |
 | 2026-12-13 | v1.64 | CHENV5TYPEII 修正上一轮过强结论：一般 Type II 卷积命题覆盖 $r\ge N^{1/10}$ 的系数形状；剩余障碍定位为模权 factorization、增长余类一致性及宽 $7/870$ 的小因子带。 |
+| 2026-12-13 | v1.65 | CHENV5FACT 证明自然平衡三素因子模权并非良好可因子化，并量化增长余类一致水平距 $3/5$ 尚差 $3/1280$；直接套用现成超平方根定理的路线关闭。 |
 
 
 

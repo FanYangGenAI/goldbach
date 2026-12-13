@@ -99,6 +99,8 @@ Lichtman 2023 的后续工作给出了 $|a|<x^{1+\varepsilon}$ 范围的一致�
    Proposition 5.1 的 Type II 系数区间。
 2. **未证的解析输入：** 当前 Buchstab 模权尚未证明为三重良好可因子化，
    Maynard 原命题又不对增长余类一致；所以尚未得到所需 $3/5$ 分布。
+   后续[支持障碍审计](chen_v5_factorability_obstruction.md)进一步证明：
+   自然平衡三素因子权实际上不满足良好可因子化的必要支持条件。
 3. **剩余长度边界：** 以最小因子作 Siegel--Walfisz 变量时，唯一未直接
    落入关键区间的指数带宽为 $7/870$；是否可由换分组或 Lichtman 的
    精细 support factorization 覆盖，留作下一节点。
