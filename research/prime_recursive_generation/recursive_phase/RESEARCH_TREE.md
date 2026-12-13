@@ -1,4 +1,4 @@
-# Goldbach Research Tree — v1.69
+# Goldbach Research Tree — v1.70
 
 - 更新日期：2026-12-12
 - 状态：用户已确认层级编码方案；本文件为当前递归/振子研究主线的长期导航入口。
@@ -230,7 +230,8 @@ R 证明强哥德巴赫猜想 [OPEN]
                         ├── R.2.5.8.5.4.1.30 增长余类水平缺口的精确五因子几何 [PROVED geometry + EXPERIMENT]
                         ├── R.2.5.8.5.4.1.31 最后水平缺口内五因子交换端点的独立上界 [PROVED, restricted]
                         ├── R.2.5.8.5.4.1.32 五因子主体的显式三卷积分解：可用核心与反例 [PROVED applicability audit]
-                        └── R.2.5.8.5.4.1.33 直接三卷积分组的全域窗口与覆盖审计 [PROVED necessary window + EXPERIMENT]
+                        ├── R.2.5.8.5.4.1.33 直接三卷积分组的全域窗口与覆盖审计 [PROVED necessary window + EXPERIMENT]
+                        └── R.2.5.8.5.4.1.34 直接三卷积分组的精确投影与三候选归约 [PROVED]
     └── R.2.6 低阶联合分布的非空性证书 [OPEN, PARKED]
         ├── R.2.6.1 精确低阶联合边缘推出共同幸存的抽象命题 [REFUTED]
         └── R.2.6.2 反模型阶数可增长至 c log log z [PROVED]
@@ -314,6 +315,7 @@ R.1 与 R.2 是根目标下的兄弟研究方向：振子存在性证明不依�
 | CHENV5GAPBOUND | [最后水平缺口内五因子交换端点的独立上界](chen_v5_gap_endpoint_bound.md) | 本次提交 |
 | CHENV5CORE | [五因子主体的显式三卷积分解：可用核心与反例](chen_v5_explicit_factorization_core.md) | 本次提交 |
 | CHENV5COVER | [直接三卷积分组的全域窗口与覆盖审计](chen_v5_factorization_coverage_audit.md) · [QMC 复算](chen_v5_factorization_coverage.py) | 本次提交 |
+| CHENV5REDUCE | [直接三卷积分组的精确投影与三候选归约](chen_v5_factorization_exact_projection.md) · [等价性复算](chen_v5_factorization_coverage.py) | 本次提交 |
 | ROUGHSHIFT | [合数端点与短位移](goldbach_rough_shifts.md) · [复算](goldbach_audit.py) | 69a796d |
 | ENERGY | [SMOOTH_OSCILLATOR_DERIVATIVE_ENERGY.md](SMOOTH_OSCILLATOR_DERIVATIVE_ENERGY.md) | 893341b |
 | CURV | [SMOOTH_OSCILLATOR_POINTWISE_DERIVATIVES.md](SMOOTH_OSCILLATOR_POINTWISE_DERIVATIVES.md) | c9a69e1 |
@@ -559,6 +561,7 @@ R.1 与 R.2 是根目标下的兄弟研究方向：振子存在性证明不依�
 | R.2.5.8.5.4.1.31 / PROVED, restricted | 对每个充分大偶数，最后 $3/1280$ 水平缺口内的交换五因子端点满足 $V_5^{\rm gap}<7.421\cdot10^{-8}D_N$。 | CHENV5GAPBOUND §1–4。乘法大筛加一维粗数上筛；独立于 Goldbach 对。只处理平衡缺口，$V_5$ 主体仍开放。 |
 | R.2.5.8.5.4.1.32 / PROVED applicability audit | 对 $x_i\in(1/6,9/50]$、$\rho\in[9/50,1/5]$，自然三卷积块以至少 $23/480$ 余量满足 Lichtman 底层色散条件；主体内另有显式分组反例。 | CHENV5CORE §1–4。证明正体积核心可用及直接分组不全；尚未完成核心的 Buchstab 数量上界或剩余区 switching。 |
 | R.2.5.8.5.4.1.33 / PROVED necessary window + EXPERIMENT | 枚举全部 27 种直接分组，证明可行必有 $1/6<\rho<1/4$；按主体自然权的 QMC 覆盖约 $20.36\%$。 | CHENV5COVER §1–4。窗口定理严格；覆盖率仅为有限数值证据。外带 $[8/87,1/6]\cup[1/4,1/3)$ 必须 switching 或重新展开。 |
+| R.2.5.8.5.4.1.34 / PROVED | 对固定三因子块，27 种分配严格等价于以最大合格因子作 $u$ 的三个候选；可行域在 $\rho$ 轴上的投影恰为 $(1/6,1/4)$。 | CHENV5REDUCE §1–4。纯线性结构定理并经双算法复算；没有给出整数端点分布或 $V_5$ 主体上界。 |
 
 ## 5. 暂缓节点及当前活跃节点的详细档案
 
@@ -879,6 +882,10 @@ $1/6<\rho<1/4$；加权 QMC 覆盖主体约 $20.36\%$，但该百分比不是计
 定理。下一步是在中间窗口作严格多面体分割，并对两个完整外带
 $[8/87,1/6]\cup[1/4,1/3)$ 设计 switching。
 
+**本轮续接（CHENV5REDUCE）**：27 种分配严格等价于三个支配候选；
+$(1/6,1/4)$ 已由必要窗口升级为五因子主体可行支撑的精确 $\rho$ 投影。
+下一步只需积分三个有理多面体；两个外带继续转入 switching。
+
 ## 6. 当前路径与证明依赖
 
 当前路径（breadcrumb）：
@@ -1019,6 +1026,7 @@ Last updated:
 | 2026-12-13 | v1.67 | CHENV5GAPBOUND 将平衡壳几何转成相关端点上界：对每个充分大偶数，$V_5^{\rm gap}<7.421\cdot10^{-8}D_N$，独立于 Goldbach 对存在性。 |
 | 2026-12-13 | v1.68 | CHENV5CORE 将自然三素因子 dyadic 块直接代入 Lichtman 底层卷积条件：证明一个正体积可用核心，并给出主体内所有直接分组均失败的显式反例。 |
 | 2026-12-13 | v1.69 | CHENV5COVER 枚举全部 27 种自然分组，证明直接底层卷积机制必限于 $1/6<\rho<1/4$；QMC 加权覆盖约 $20.36\%$，将 switching 必须处理的两个完整外带精确定位。 |
+| 2026-12-13 | v1.70 | CHENV5REDUCE 将 27 种直接分配无损归约为三个支配候选，并证明 $(1/6,1/4)$ 不仅必要而且是五因子主体可行支撑的精确 $\rho$ 投影。 |
 
 
 

@@ -38,21 +38,46 @@ def assignment_matrices() -> list[np.ndarray]:
 ASSIGNMENTS = assignment_matrices()
 
 
-def feasible(first_three: np.ndarray, rho: np.ndarray,
-             margin: float) -> np.ndarray:
+def satisfies(u: np.ndarray, v: np.ndarray, w: np.ndarray,
+              rho: np.ndarray, margin: float) -> np.ndarray:
+    """Test the four exponent inequalities for vector inputs."""
+    base = SPECTRAL_THETA + rho + u + 5.0 * v + 2.0 * w
+    return (
+        (u <= rho - margin)
+        & (2.0 * rho + v + 2.0 * w <= 1.0 - margin)
+        & (base <= 2.0 - margin)
+        & (base + 2.0 * SPECTRAL_THETA * (rho + w - v)
+           <= 2.0 - margin)
+    )
+
+
+def feasible_full(first_three: np.ndarray, rho: np.ndarray,
+                  margin: float) -> np.ndarray:
+    """Reference implementation: enumerate all 27 assignments."""
     covered = np.zeros(len(rho), dtype=bool)
     for matrix in ASSIGNMENTS:
         grouped = first_three @ matrix
         u, v, w = grouped[:, 0], grouped[:, 1], grouped[:, 2]
-        base = SPECTRAL_THETA + rho + u + 5.0 * v + 2.0 * w
-        valid = (
-            (u <= rho - margin)
-            & (2.0 * rho + v + 2.0 * w <= 1.0 - margin)
-            & (base <= 2.0 - margin)
-            & (base + 2.0 * SPECTRAL_THETA * (rho + w - v)
-               <= 2.0 - margin)
-        )
-        covered |= valid
+        covered |= satisfies(u, v, w, rho, margin)
+    return covered
+
+
+def feasible_reduced(first_three: np.ndarray, rho: np.ndarray,
+                     margin: float) -> np.ndarray:
+    """Test only the three undominated assignments from the reduction lemma."""
+    covered = np.zeros(len(rho), dtype=bool)
+    eligible = first_three <= (rho - margin)[:, None]
+    for index in range(3):
+        active = eligible[:, index]
+        if index < 2:
+            active &= ~eligible[:, index + 1:].any(axis=1)
+        others = [j for j in range(3) if j != index]
+        u = first_three[:, index]
+        y = first_three[:, others[0]]
+        z = first_three[:, others[1]]
+        candidates = ((y + z, np.zeros(len(rho))), (y, z), (z, y))
+        for v, w in candidates:
+            covered |= active & satisfies(u, v, w, rho, margin)
     return covered
 
 
@@ -66,7 +91,11 @@ def one_run(power: int, seed: int, margin: float) -> tuple[float, float, np.ndar
     rho = B + (1.0 / 3.0 - B) * sample[:, 5]
 
     main = exponents[:, :3].sum(axis=1) <= LEVEL
-    covered = feasible(exponents[:, :3], rho, margin) & main
+    full = feasible_full(exponents[:, :3], rho, margin)
+    reduced = feasible_reduced(exponents[:, :3], rho, margin)
+    if not np.array_equal(full, reduced):
+        raise AssertionError("three-candidate reduction disagrees with 27 assignments")
+    covered = reduced & main
     p_weight = 1.0 / np.prod(exponents, axis=1)
     q_weight = np.log(2.0 - 3.0 * rho) / (rho * (1.0 - rho))
     weight = p_weight * q_weight
