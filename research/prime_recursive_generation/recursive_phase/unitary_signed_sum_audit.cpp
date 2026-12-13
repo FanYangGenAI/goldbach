@@ -49,6 +49,10 @@ int main(int argc, char** argv) {
     int independent_max_n = 0, independent_min_n = 0;
     long long independent_violations = 0;
     long long liouville_decomposition_mismatches = 0;
+    long double max_optimistic_gap_ratio = -1e100L;
+    long double min_optimistic_gap_ratio = 1e100L;
+    int max_optimistic_gap_n = 0, min_optimistic_gap_n = 0;
+    long long optimistic_successes = 0;
     int first = start + (start & 1);
     vector<int> targets;
     if (!sample_count) {
@@ -128,6 +132,26 @@ int main(int argc, char** argv) {
             if (r > 2) singular *= (long double)(r - 1) / (r - 2);
         }
         long double dn = singular * n / (5.0L * std::log((long double)n) * std::log((long double)n));
+        // Upper enclosure of K(t)=A-J+t(J-4*beta).  Hence if even
+        // max_t (K_upper(t)D-Q_t) is negative, no t in [0,1/2]
+        // works for this finite target within the current family.
+        const long double A_hi = 6.102643957003766L;
+        const long double J_lo = 9.301885940740272L;
+        const long double beta_lo = 0.540879783006101L;
+        const long double slope_hi = J_lo - 4.0L * beta_lo;
+        const long double gap_t0 = (A_hi - J_lo) * dn - e0;
+        const long double gap_t12 =
+            (A_hi - J_lo + 0.5L * slope_hi) * dn
+            - (e0 + 0.5L * (e1 - vplus + vminus));
+        const long double optimistic_gap_ratio =
+            std::max(gap_t0, gap_t12) / dn;
+        if (optimistic_gap_ratio > max_optimistic_gap_ratio)
+            max_optimistic_gap_ratio = optimistic_gap_ratio,
+            max_optimistic_gap_n = n;
+        if (optimistic_gap_ratio < min_optimistic_gap_ratio)
+            min_optimistic_gap_ratio = optimistic_gap_ratio,
+            min_optimistic_gap_n = n;
+        if (optimistic_gap_ratio > 0) ++optimistic_successes;
         long double ratio = hg / dn;
         long double trunc_ratio = hg_trunc / dn;
         long double independent_ratio = (hg_trunc + gold) / dn;
@@ -170,5 +194,11 @@ int main(int argc, char** argv) {
          << "independent_violations_of_0.36 " << independent_violations
          << " of " << total << "\n"
          << "liouville_decomposition_mismatches "
-         << liouville_decomposition_mismatches << "\n";
+         << liouville_decomposition_mismatches << "\n"
+         << "optimistic_gap_ratio_range "
+         << (double)min_optimistic_gap_ratio << " " << min_optimistic_gap_n
+         << " " << (double)max_optimistic_gap_ratio << " "
+         << max_optimistic_gap_n << "\n"
+         << "optimistic_parameter_successes " << optimistic_successes
+         << " of " << total << "\n";
 }

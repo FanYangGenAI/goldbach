@@ -1,4 +1,4 @@
-# Goldbach Research Tree — v1.55
+# Goldbach Research Tree — v1.56
 
 - 更新日期：2026-12-12
 - 状态：用户已确认层级编码方案；本文件为当前递归/振子研究主线的长期导航入口。
@@ -216,7 +216,8 @@ R 证明强哥德巴赫猜想 [OPEN]
                         ├── R.2.5.8.5.4.1.16 第二交换区域的斜率障碍 [PROVED, restricted, review pending]
                         ├── R.2.5.8.5.4.1.17 Chen 权非线性截断及独立目标审计 [CORRECTED, restricted + EXPERIMENT]
                         ├── R.2.5.8.5.4.1.18 Chen 截断权独立量的分解审计 [PROVED correction]
-                        └── R.2.5.8.5.4.1.19 Chen 截断权半权系数的正主项障碍 [PROVED, restricted]
+                        ├── R.2.5.8.5.4.1.19 Chen 截断权半权系数的正主项障碍 [PROVED, restricted]
+                        └── R.2.5.8.5.4.1.20 Chen 截断权参数族的端点优化审计 [PROVED lemma + EXPERIMENT]
     └── R.2.6 低阶联合分布的非空性证书 [OPEN, PARKED]
         ├── R.2.6.1 精确低阶联合边缘推出共同幸存的抽象命题 [REFUTED]
         └── R.2.6.2 反模型阶数可增长至 c log log z [PROVED]
@@ -286,6 +287,7 @@ R.1 与 R.2 是根目标下的兄弟研究方向：振子存在性证明不依�
 | CHENTRUNC | [Chen 权非线性截断及独立目标审计](chen_truncated_weight.md) · [有限复算](unitary_signed_sum_audit.cpp) | 本次提交 |
 | CHENTRUNCAUDIT | [Chen 截断权独立量的分解审计](chen_truncated_decomposition_audit.md) · [逐项复算](unitary_signed_sum_audit.cpp) | 本次提交 |
 | CHENTRUNCPARAM | [Chen 截断权半权系数的正主项障碍](chen_truncated_parameter_barrier.md) · [有理区间](chen_truncated_parameter_barrier.py) | 本次提交 |
+| CHENTRUNCAUDIT2 | [Chen 截断权参数族的端点优化审计](chen_truncated_parameter_audit.md) · [有限复算](unitary_signed_sum_audit.cpp) | 本次提交 |
 | ROUGHSHIFT | [合数端点与短位移](goldbach_rough_shifts.md) · [复算](goldbach_audit.py) | 69a796d |
 | ENERGY | [SMOOTH_OSCILLATOR_DERIVATIVE_ENERGY.md](SMOOTH_OSCILLATOR_DERIVATIVE_ENERGY.md) | 893341b |
 | CURV | [SMOOTH_OSCILLATOR_POINTWISE_DERIVATIVES.md](SMOOTH_OSCILLATOR_POINTWISE_DERIVATIVES.md) | c9a69e1 |
@@ -517,6 +519,7 @@ R.1 与 R.2 是根目标下的兄弟研究方向：振子存在性证明不依�
 | R.2.5.8.5.4.1.17 / PROVED, restricted + EXPERIMENT | 非线性截断权保留 0.3697 下界并消去高因子层；显式剥离 $-G_N$ 后得到独立目标。 | CHENTRUNC §1–4。独立目标在全部有限样本中远高于 0.36；不作渐近外推。 |
 | R.2.5.8.5.4.1.18 / PROVED correction | 审计发现旧分解漏掉半权半素数层 $E_{1,N}/2$；给出正确恒等式并逐项复算。 | CHENTRUNCAUDIT §1–3。旧程序直接算 $\widetilde H+G_N$，故原数值表未受污染。 |
 | R.2.5.8.5.4.1.19 / PROVED, restricted | 对截断权族 $(1,t,0)$，现有筛主项为 $K(t)=A-(1-t)J-4t\beta$；正主项迫使 $t>0.4481564$。 | CHENTRUNCPARAM §1–4。只排除靠把 $E_{1,N}$ 系数降近零的参数修补。 |
+| R.2.5.8.5.4.1.20 / PROVED lemma + EXPERIMENT | 对固定 $N$，$K(t)D_N-Q_{t,N}$ 关于 $t$ 仿射，最优参数必在端点；乐观上包络的全部有限样本仍为负。 | CHENTRUNCAUDIT2 §1–3。端点引理严格；跨尺度表格不外推。 |
 
 ## 5. 暂缓节点及当前活跃节点的详细档案
 
@@ -830,7 +833,7 @@ C(N)\ge f(N),\qquad B(N)\le g(N),\qquad f(N)>g(N).
 
 **父节点** R.2.5.8.5.4。固定一个素数端点，将另一端的每个合数唯一分配给最先删除它的素因子。目标是在不输入最终素数对数量的条件下，比较线性筛的前缀下界和合数计数的逐点上界。检查短位移和同余类是否能排除单个异常值。若只能处理几乎所有位移，保留逐点目标，不将平均外推至中心。
 
-**结果与返回条件** 见 ROUGHSHIFT §2–6。JOINTRES 说明典型类不提供独立放大。STAGED 把充分目标放宽至 C_N ≤ 1.275 Z_N。SECTORS 将另一截止下的问题缩至二、三因子合数。PARITYBLOCK 排除了只靠指定单端分布和分层上界的推理。PARITYOPT 将独立的带符号和目标提高到 0.3697 D_N。UNITARY 证明可在 o(D_N) 误差内改用单位 Möbius 符号。UNITARYNO 证明现有逐点四分解与粗数支持完全不相交。UNITARYAUDIT 说明 0.36 不是有限组合恒等式。CHENSLOPE 与 CHENSECTOR2 排除线性斜率及第二交换区域改进。CHENTRUNC 以非线性截断消去高因子层，但显式剥离隐藏的 $-G_N$ 后，独立目标在全部有限样本中远高于阈值，故不作为独立上界主线。CHENTRUNCAUDIT 修正其独立量分解：必须保留半权层 $E_{1,N}/2$；旧实验直接计算完整量，数值结论不变。CHENTRUNCPARAM 进一步证明在权族 $(1,t,0)$ 中保持正筛主项要求 $t>0.4481564$，故调低半权系数最多约 10.4%，不能消去该层。下一步必须控制真实的逐点奇偶抵消，不能借用 $G_N$ 正性。 
+**结果与返回条件** 见 ROUGHSHIFT §2–6。JOINTRES 说明典型类不提供独立放大。STAGED 把充分目标放宽至 C_N ≤ 1.275 Z_N。SECTORS 将另一截止下的问题缩至二、三因子合数。PARITYBLOCK 排除了只靠指定单端分布和分层上界的推理。PARITYOPT 将独立的带符号和目标提高到 0.3697 D_N。UNITARY 证明可在 o(D_N) 误差内改用单位 Möbius 符号。UNITARYNO 证明现有逐点四分解与粗数支持完全不相交。UNITARYAUDIT 说明 0.36 不是有限组合恒等式。CHENSLOPE 与 CHENSECTOR2 排除线性斜率及第二交换区域改进。CHENTRUNC 以非线性截断消去高因子层，但显式剥离隐藏的 $-G_N$ 后，独立目标在全部有限样本中远高于阈值，故不作为独立上界主线。CHENTRUNCAUDIT 修正其独立量分解：必须保留半权层 $E_{1,N}/2$；旧实验直接计算完整量，数值结论不变。CHENTRUNCPARAM 进一步证明在权族 $(1,t,0)$ 中保持正筛主项要求 $t>0.4481564$，故调低半权系数最多约 10.4%，不能消去该层。CHENTRUNCAUDIT2 证明固定 $N$ 的统一参数优化只有端点；即便用主项上包络和扩大参数区间，全部有限样本仍失败。下一步必须控制真实的逐点奇偶抵消，不能借用 $G_N$ 正性。 
 
 ## 6. 当前路径与证明依赖
 
@@ -958,6 +961,7 @@ Last updated:
 | 2026-12-12 | v1.53 | CHENTRUNC 证明非线性截断保留充分常数；同时揭示消去隐藏 $-G_N$ 后的独立目标在有限数据上不可行。 |
 | 2026-12-12 | v1.54 | CHENTRUNCAUDIT 修正独立量分解遗漏的 $E_{1,N}/2$，并确认原实验数值计算的是完整量。 |
 | 2026-12-12 | v1.55 | CHENTRUNCPARAM 对截断权族作双向有理认证：保持正主项要求半权系数至少约 0.4482。 |
+| 2026-12-13 | v1.56 | CHENTRUNCAUDIT2 证明固定目标的参数优化只需检查端点；乐观放宽下跨尺度有限样本仍无成功参数。 |
 
 
 
