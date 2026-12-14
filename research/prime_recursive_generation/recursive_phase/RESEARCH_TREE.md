@@ -1,4 +1,4 @@
-# Goldbach Research Tree — v1.86
+# Goldbach Research Tree — v1.87
 
 - 更新日期：2026-12-14
 - 状态：用户已确认层级编码方案；本文件为当前递归/振子研究主线的长期导航入口。
@@ -247,7 +247,8 @@ R 证明强哥德巴赫猜想 [OPEN]
                         ├── R.2.5.8.5.4.1.47 二次 Chen 占用项的半素数支撑障碍 [PROVED]
                         ├── R.2.5.8.5.4.1.48 半素数跨带二次权的 level-one 障碍 [PROVED, restricted]
                         ├── R.2.5.8.5.4.1.49 二次 Chen 权形式化的依赖边界 [PROVED audit]
-                        └── R.2.5.8.5.4.1.50 完整二次 marked expansion 的半素数零支撑 [PROVED]
+                        ├── R.2.5.8.5.4.1.50 完整二次 marked expansion 的半素数零支撑 [PROVED]
+                        └── R.2.5.8.5.4.1.51 二次 Chen 权在中央半素数层的精确线性退化 [PROVED]
     └── R.2.6 低阶联合分布的非空性证书 [OPEN, PARKED]
         ├── R.2.6.1 精确低阶联合边缘推出共同幸存的抽象命题 [REFUTED]
         └── R.2.6.2 反模型阶数可增长至 c log log z [PROVED]
@@ -348,6 +349,7 @@ R.1 与 R.2 是根目标下的兄弟研究方向：振子存在性证明不依�
 | CHENCROSSLEVEL | [命中半素数层的跨带二次权与 level-one 障碍](chen_semiprime_cross_band_level_barrier.md) · [有理指数复算](chen_semiprime_cross_band_level.py) | 本次提交 |
 | CHENQUADFORMAL | [二次 Chen 权形式化证明的依赖边界审计](chen_quadratic_weight_formalization_audit.md) | 本次提交 |
 | CHENFULLQUAD | [完整二次 Chen 标记展开在中央半素数层的零支撑](chen_full_quadratic_mark_support.md) · [有理指数复算](chen_full_quadratic_mark_support.py) | 本次提交 |
+| CHENP2COLLAPSE | [二次 Chen 权在中央半素数层的精确线性退化](chen_semiprime_weight_collapse.md) · [秩二占用型精确枚举](chen_semiprime_weight_collapse.py) | 本次提交 |
 | ROUGHSHIFT | [合数端点与短位移](goldbach_rough_shifts.md) · [复算](goldbach_audit.py) | 69a796d |
 | ENERGY | [SMOOTH_OSCILLATOR_DERIVATIVE_ENERGY.md](SMOOTH_OSCILLATOR_DERIVATIVE_ENERGY.md) | 893341b |
 | CURV | [SMOOTH_OSCILLATOR_POINTWISE_DERIVATIVES.md](SMOOTH_OSCILLATOR_POINTWISE_DERIVATIVES.md) | c9a69e1 |
@@ -610,6 +612,7 @@ R.1 与 R.2 是根目标下的兄弟研究方向：振子存在性证明不依�
 | R.2.5.8.5.4.1.48 / PROVED, restricted | 证明上端点和 $<1$ 的双标记带在中央半素数上恒为零；真正命中半素数的跨带项若直接作除数模数则要求 level $1$。 | CHENCROSSLEVEL §1–4。当前 $3/5$ 与 $153/256$ 输入分别缺 $2/5$、$103/256$；只限制直接 product-modulus 实现，不排除保留双变量的 determinant switching。 |
 | R.2.5.8.5.4.1.49 / PROVED audit | 直接检查二次 Chen 权公开 Lean 库，区分已形式化归约与仍显式假设的解析估计。 | CHENQUADFORMAL §1–5。存在性定理接收 `RefinedAnalyticBounds`；signed weight 又接收十一项 `MarkedAsymptoticBounds`。README 明示完整无条件 Lean 证明开放。此结论不否定手写证明。 |
 | R.2.5.8.5.4.1.50 / PROVED | 对公开 `MarkedCounts.lean` 的四个二次 pair marks 作完整支撑审计，证明它们在中央窗所有半素数上逐点为零。 | CHENFULLQUAD §1–4。四个最大乘积指数依次为 $31/100,1121/3200,387/1000,25/64$，均小于 $1$；统一结论从偶数 $N\ge6$ 成立。 |
+| R.2.5.8.5.4.1.51 / PROVED | 在公开权实际适用的平方自由中央半素数上，证明四个短带总占用至多为一，并把完整点权精确化为 $W=7-5a-4b-3c-2d$。 | CHENP2COLLAPSE §1–4。对偶数 $N\ge10$，唯一可行权值为 $2,3,4,5,7$，故原权在中央 $P_2$ 上严格为正，不能提供当前所需负抵消。 |
 
 ## 5. 暂缓节点及当前活跃节点的详细档案
 
@@ -1019,6 +1022,13 @@ $1$；四项统一最大仅为 $25/64$。因此公开权中的全部二次 pair 
 不能再把其中任何一项当作 $E_0,E_1$ 的直接负权；下一可行入口仍是在线性
 占用层保留符号，或证明双变量 determinant switching。
 
+**本轮续接（CHENP2COLLAPSE）**：进一步使用 `Weight.lean` 的完整点权公式。
+中央平方自由 $P_2$ 不可能含两个小于 $N^{29/100}$ 的因子，故四短带总占用
+至多为一；全部二次项消失且指标项线性化，精确得到
+$W=7-5a-4b-3c-2d\in\{2,3,4,5,7\}$。所以原权在关键半素数层严格为正，
+不能作为当前 $E_0,E_1$ 的负抵消项。下一步若继续权设计，必须修改常数/
+线性响应并重新证明主项与高秩校正；否则转入双变量 determinant switching。
+
 ## 6. 当前路径与证明依赖
 
 当前路径（breadcrumb）：
@@ -1176,6 +1186,7 @@ Last updated:
 | 2026-12-14 | v1.84 | CHENCROSSLEVEL 推广支撑障碍：可直接筛的短乘积二次项碰不到半素数，真正命中的互补跨带项直接作模数则需要 level $1$；主攻转为双变量 determinant switching。 |
 | 2026-12-14 | v1.85 | CHENQUADFORMAL 审计二次 Chen 权 Lean 库：形式化终局显式假设三项解析界，signed-weight 再假设十一项渐近估计；完整无条件形式化仍开放。 |
 | 2026-12-14 | v1.86 | CHENFULLQUAD 完整审计 $A^2,B\times A,C\times A,B^2$ 四个 pair marks：最大乘积指数仅 $25/64$，故全部在中央半素数层逐点为零；二次收益只能来自 $\Omega\ge3$ 校正层。 |
+| 2026-12-14 | v1.87 | CHENP2COLLAPSE 证明公开二次 Chen 权在中央平方自由 $P_2$ 上精确退化为 $W=7-5a-4b-3c-2d\in\{2,3,4,5,7\}$；原权无负半素数响应，直接移植路线关闭。 |
 
 
 
