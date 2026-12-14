@@ -1,4 +1,4 @@
-# Goldbach Research Tree — v1.82
+# Goldbach Research Tree — v1.83
 
 - 更新日期：2026-12-14
 - 状态：用户已确认层级编码方案；本文件为当前递归/振子研究主线的长期导航入口。
@@ -243,7 +243,8 @@ R 证明强哥德巴赫猜想 [OPEN]
                         ├── R.2.5.8.5.4.1.43 联合端点充分目标的有限审计 [EXPERIMENT]
                         ├── R.2.5.8.5.4.1.44 半素数端点的条件性主常数障碍 [CONDITIONAL theorem]
                         ├── R.2.5.8.5.4.1.45 整个截断权族的条件性半素数障碍 [CONDITIONAL route closure]
-                        └── R.2.5.8.5.4.1.46 新移位素数结果的适用性审计 [PROVED applicability audit]
+                        ├── R.2.5.8.5.4.1.46 新移位素数结果的适用性审计 [PROVED applicability audit]
+                        └── R.2.5.8.5.4.1.47 二次 Chen 占用项的半素数支撑障碍 [PROVED]
     └── R.2.6 低阶联合分布的非空性证书 [OPEN, PARKED]
         ├── R.2.6.1 精确低阶联合边缘推出共同幸存的抽象命题 [REFUTED]
         └── R.2.6.2 反模型阶数可增长至 c log log z [PROVED]
@@ -340,6 +341,7 @@ R.1 与 R.2 是根目标下的兄弟研究方向：振子存在性证明不依�
 | CHENSEMIHL | [半素数端点的条件性主常数障碍](chen_semiprime_hl_barrier.md) · [有理常数认证](chen_semiprime_hl_barrier.py) | 本次提交 |
 | CHENFAMILYHL | [整个截断权族的条件性半素数障碍](chen_weight_family_hl_barrier.md) · [一致缺口认证](chen_weight_family_hl_barrier.py) | 本次提交 |
 | CHENSHIFTLIT | [新移位素数乘法函数结果的适用性审计](chen_shifted_prime_literature_audit.md) | 本次提交 |
+| CHENQUADSUPPORT | [二次 Chen 占用项在半素数端点上的支撑障碍](chen_quadratic_weight_support_obstruction.md) · [有理指数复算](chen_quadratic_weight_support.py) | 本次提交 |
 | ROUGHSHIFT | [合数端点与短位移](goldbach_rough_shifts.md) · [复算](goldbach_audit.py) | 69a796d |
 | ENERGY | [SMOOTH_OSCILLATOR_DERIVATIVE_ENERGY.md](SMOOTH_OSCILLATOR_DERIVATIVE_ENERGY.md) | 893341b |
 | CURV | [SMOOTH_OSCILLATOR_POINTWISE_DERIVATIVES.md](SMOOTH_OSCILLATOR_POINTWISE_DERIVATIVES.md) | c9a69e1 |
@@ -598,6 +600,7 @@ R.1 与 R.2 是根目标下的兄弟研究方向：振子存在性证明不依�
 | R.2.5.8.5.4.1.44 / CONDITIONAL theorem | 在显式平均二线性 Hardy--Littlewood 假设 (HL2) 下，证明 $2E_0+E_1\sim\log(79/4)D_N$，故联合目标最终必失败。 | CHENSEMIHL §1–4。常数及 $>0.774D_N$ 缺口由有理级数认证；(HL2) 不是现有 BV/线性筛结论，不能当作无条件输入，也不推出本项目已证明。 |
 | R.2.5.8.5.4.1.45 / CONDITIONAL route closure | 对全部 $0\le t\le1/2$ 精确消元，并在 (HL2) 下证明半素数层超过当前认证常数所容许的最乐观非负预算。 | CHENFAMILYHL §1–4。差值仿射且在 $t=1/2$ 仍有 $>0.377178D_N$ 缺口；关闭统一截断权族的非负逐层架构，不排除 signed switching。 |
 | R.2.5.8.5.4.1.46 / PROVED applicability audit | 核对 2026 年固定移位素数抵消及二次 Chen 权能否输入当前 signed switching。 | CHENSHIFTLIT §1–6。固定/平均移位结果的量词与 cutoff 不足；二次扇区权绕过统一 $t$ 障碍，但只证 prime+$P_2$，未给当前中央窗的 switched $P_3$--$P_3$ A4/A5。 |
+| R.2.5.8.5.4.1.47 / PROVED | 对中央窗内任意半素数，Wang--Zhu--Song 中间带占用数满足 $v_2\le1$，故二次新增项 $\binom{v_2}{2}$ 逐点为零。 | CHENQUADSUPPORT §1–4。因 $2d_0=25/64<1$；结论含重因子且从偶数 $N\ge6$ 成立。原二次项不改变 $E_0,E_1$，改进来自 $\Omega\ge3$ 层。 |
 
 ## 5. 暂缓节点及当前活跃节点的详细档案
 
@@ -982,6 +985,12 @@ Wang--Zhu--Song 的二次 Chen 权则提供了绕过统一 $t$ 障碍的扇区�
 可检验的新目标是把 determinant Type II 比较扩展到 $|\nu|\asymp x$、
 双端多项式粗数支持及三卷积系数，或把二次占用权嵌入当前带符号中央窗。
 
+**本轮续接（CHENQUADSUPPORT）**：二次权的新增项
+$\binom{v_2(q)}2$ 在中央窗全部半素数上逐点为零，因为两个标记因子的
+乘积至多 $N^{25/64}=o(N)$。故它不能直接改变 $E_0,E_1$ 主常数；其
+prime+$P_2$ 改进来自三因子以上校正层。下一权设计必须在占用数 $0$ 或
+$1$ 时已非零，或保留双端符号抵消。
+
 ## 6. 当前路径与证明依赖
 
 当前路径（breadcrumb）：
@@ -1135,6 +1144,7 @@ Last updated:
 | 2026-12-14 | v1.80 | CHENSEMIHL 在显式 (HL2) 假设下算得 $2E_0+E_1\sim\log(79/4)D_N>2.9828D_N$，条件性关闭联合非负逐层上界，主线返回保留符号抵消的权设计。 |
 | 2026-12-14 | v1.81 | CHENFAMILYHL 将半素数主常数障碍推广到全部统一截断参数 $0\le t\le1/2$；最乐观端点仍缺 $0.377178D_N$，停止优化统一 $t$。 |
 | 2026-12-14 | v1.82 | CHENSHIFTLIT 审计 2026 固定移位素数结果及二次 Chen 权：前者量词/cutoff 不足，后者绕过统一 $t$ 但仍止于 prime+$P_2$；定位 determinant 与二次扇区权的严格扩展目标。 |
+| 2026-12-14 | v1.83 | CHENQUADSUPPORT 证明二次 Chen 新增项在中央窗的 $E_0,E_1$ 半素数层恒为零；原样移植不能修复半素数主常数障碍。 |
 
 
 
