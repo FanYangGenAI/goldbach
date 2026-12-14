@@ -1,4 +1,4 @@
-# Goldbach Research Tree — v1.84
+# Goldbach Research Tree — v1.85
 
 - 更新日期：2026-12-14
 - 状态：用户已确认层级编码方案；本文件为当前递归/振子研究主线的长期导航入口。
@@ -245,7 +245,8 @@ R 证明强哥德巴赫猜想 [OPEN]
                         ├── R.2.5.8.5.4.1.45 整个截断权族的条件性半素数障碍 [CONDITIONAL route closure]
                         ├── R.2.5.8.5.4.1.46 新移位素数结果的适用性审计 [PROVED applicability audit]
                         ├── R.2.5.8.5.4.1.47 二次 Chen 占用项的半素数支撑障碍 [PROVED]
-                        └── R.2.5.8.5.4.1.48 半素数跨带二次权的 level-one 障碍 [PROVED, restricted]
+                        ├── R.2.5.8.5.4.1.48 半素数跨带二次权的 level-one 障碍 [PROVED, restricted]
+                        └── R.2.5.8.5.4.1.49 二次 Chen 权形式化的依赖边界 [PROVED audit]
     └── R.2.6 低阶联合分布的非空性证书 [OPEN, PARKED]
         ├── R.2.6.1 精确低阶联合边缘推出共同幸存的抽象命题 [REFUTED]
         └── R.2.6.2 反模型阶数可增长至 c log log z [PROVED]
@@ -344,6 +345,7 @@ R.1 与 R.2 是根目标下的兄弟研究方向：振子存在性证明不依�
 | CHENSHIFTLIT | [新移位素数乘法函数结果的适用性审计](chen_shifted_prime_literature_audit.md) | 本次提交 |
 | CHENQUADSUPPORT | [二次 Chen 占用项在半素数端点上的支撑障碍](chen_quadratic_weight_support_obstruction.md) · [有理指数复算](chen_quadratic_weight_support.py) | 本次提交 |
 | CHENCROSSLEVEL | [命中半素数层的跨带二次权与 level-one 障碍](chen_semiprime_cross_band_level_barrier.md) · [有理指数复算](chen_semiprime_cross_band_level.py) | 本次提交 |
+| CHENQUADFORMAL | [二次 Chen 权形式化证明的依赖边界审计](chen_quadratic_weight_formalization_audit.md) | 本次提交 |
 | ROUGHSHIFT | [合数端点与短位移](goldbach_rough_shifts.md) · [复算](goldbach_audit.py) | 69a796d |
 | ENERGY | [SMOOTH_OSCILLATOR_DERIVATIVE_ENERGY.md](SMOOTH_OSCILLATOR_DERIVATIVE_ENERGY.md) | 893341b |
 | CURV | [SMOOTH_OSCILLATOR_POINTWISE_DERIVATIVES.md](SMOOTH_OSCILLATOR_POINTWISE_DERIVATIVES.md) | c9a69e1 |
@@ -604,6 +606,7 @@ R.1 与 R.2 是根目标下的兄弟研究方向：振子存在性证明不依�
 | R.2.5.8.5.4.1.46 / PROVED applicability audit | 核对 2026 年固定移位素数抵消及二次 Chen 权能否输入当前 signed switching。 | CHENSHIFTLIT §1–6。固定/平均移位结果的量词与 cutoff 不足；二次扇区权绕过统一 $t$ 障碍，但只证 prime+$P_2$，未给当前中央窗的 switched $P_3$--$P_3$ A4/A5。 |
 | R.2.5.8.5.4.1.47 / PROVED | 对中央窗内任意半素数，Wang--Zhu--Song 中间带占用数满足 $v_2\le1$，故二次新增项 $\binom{v_2}{2}$ 逐点为零。 | CHENQUADSUPPORT §1–4。因 $2d_0=25/64<1$；结论含重因子且从偶数 $N\ge6$ 成立。原二次项不改变 $E_0,E_1$，改进来自 $\Omega\ge3$ 层。 |
 | R.2.5.8.5.4.1.48 / PROVED, restricted | 证明上端点和 $<1$ 的双标记带在中央半素数上恒为零；真正命中半素数的跨带项若直接作除数模数则要求 level $1$。 | CHENCROSSLEVEL §1–4。当前 $3/5$ 与 $153/256$ 输入分别缺 $2/5$、$103/256$；只限制直接 product-modulus 实现，不排除保留双变量的 determinant switching。 |
+| R.2.5.8.5.4.1.49 / PROVED audit | 直接检查二次 Chen 权公开 Lean 库，区分已形式化归约与仍显式假设的解析估计。 | CHENQUADFORMAL §1–5。存在性定理接收 `RefinedAnalyticBounds`；signed weight 又接收十一项 `MarkedAsymptoticBounds`。README 明示完整无条件 Lean 证明开放。此结论不否定手写证明。 |
 
 ## 5. 暂缓节点及当前活跃节点的详细档案
 
@@ -1000,6 +1003,12 @@ cross term 直接展开为 $1_{rs\mid q}$ 时，半素数上 $rs=q\asymp N$，
 要求 level $1$，远超当前 $3/5$。下一步必须保留 $r,s$ 为独立变量做
 determinant/signed switching，不能继续 product-modulus 上筛。
 
+**本轮续接（CHENQUADFORMAL）**：公开 Lean 库严格验证了常数组合、
+占用代数和“三项解析估计推出 prime+$P_2$”的终局，但存在性定理显式
+接收 `RefinedAnalyticBounds`，其 signed-weight 字段又依赖十一项渐近
+估计。完整无条件 Lean 证明仍由仓库标为开放。故这些证书可复用为接口，
+不能替代当前缺失的 switched $P_3$--$P_3$ 分布证明。
+
 ## 6. 当前路径与证明依赖
 
 当前路径（breadcrumb）：
@@ -1155,6 +1164,7 @@ Last updated:
 | 2026-12-14 | v1.82 | CHENSHIFTLIT 审计 2026 固定移位素数结果及二次 Chen 权：前者量词/cutoff 不足，后者绕过统一 $t$ 但仍止于 prime+$P_2$；定位 determinant 与二次扇区权的严格扩展目标。 |
 | 2026-12-14 | v1.83 | CHENQUADSUPPORT 证明二次 Chen 新增项在中央窗的 $E_0,E_1$ 半素数层恒为零；原样移植不能修复半素数主常数障碍。 |
 | 2026-12-14 | v1.84 | CHENCROSSLEVEL 推广支撑障碍：可直接筛的短乘积二次项碰不到半素数，真正命中的互补跨带项直接作模数则需要 level $1$；主攻转为双变量 determinant switching。 |
+| 2026-12-14 | v1.85 | CHENQUADFORMAL 审计二次 Chen 权 Lean 库：形式化终局显式假设三项解析界，signed-weight 再假设十一项渐近估计；完整无条件形式化仍开放。 |
 
 
 
