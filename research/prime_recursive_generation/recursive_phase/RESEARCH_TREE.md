@@ -1,4 +1,4 @@
-# Goldbach Research Tree — v1.88
+# Goldbach Research Tree — v1.89
 
 - 更新日期：2026-12-14
 - 状态：用户已确认层级编码方案；本文件为当前递归/振子研究主线的长期导航入口。
@@ -249,7 +249,8 @@ R 证明强哥德巴赫猜想 [OPEN]
                         ├── R.2.5.8.5.4.1.49 二次 Chen 权形式化的依赖边界 [PROVED audit]
                         ├── R.2.5.8.5.4.1.50 完整二次 marked expansion 的半素数零支撑 [PROVED]
                         ├── R.2.5.8.5.4.1.51 二次 Chen 权在中央半素数层的精确线性退化 [PROVED]
-                        └── R.2.5.8.5.4.1.52 短带占用统计的素数—半素数零型碰撞 [PROVED]
+                        ├── R.2.5.8.5.4.1.52 短带占用统计的素数—半素数零型碰撞 [PROVED]
+                        └── R.2.5.8.5.4.1.53 素数—半素数占用碰撞的尖锐平方根边界 [PROVED]
     └── R.2.6 低阶联合分布的非空性证书 [OPEN, PARKED]
         ├── R.2.6.1 精确低阶联合边缘推出共同幸存的抽象命题 [REFUTED]
         └── R.2.6.2 反模型阶数可增长至 c log log z [PROVED]
@@ -352,6 +353,7 @@ R.1 与 R.2 是根目标下的兄弟研究方向：振子存在性证明不依�
 | CHENFULLQUAD | [完整二次 Chen 标记展开在中央半素数层的零支撑](chen_full_quadratic_mark_support.md) · [有理指数复算](chen_full_quadratic_mark_support.py) | 本次提交 |
 | CHENP2COLLAPSE | [二次 Chen 权在中央半素数层的精确线性退化](chen_semiprime_weight_collapse.md) · [秩二占用型精确枚举](chen_semiprime_weight_collapse.py) | 本次提交 |
 | CHENZEROCOLLIDE | [短带占用统计的素数—半素数零型碰撞](chen_zero_occupancy_collision.md) · [精确常数与有限见证](chen_zero_occupancy_collision.py) | 本次提交 |
+| CHENCUTOFFSHARP | [素数—半素数占用碰撞的尖锐平方根边界](chen_subsqrt_cutoff_sharp.md) · [有理指数阈值复算](chen_subsqrt_cutoff_sharp.py) | 本次提交 |
 | ROUGHSHIFT | [合数端点与短位移](goldbach_rough_shifts.md) · [复算](goldbach_audit.py) | 69a796d |
 | ENERGY | [SMOOTH_OSCILLATOR_DERIVATIVE_ENERGY.md](SMOOTH_OSCILLATOR_DERIVATIVE_ENERGY.md) | 893341b |
 | CURV | [SMOOTH_OSCILLATOR_POINTWISE_DERIVATIVES.md](SMOOTH_OSCILLATOR_POINTWISE_DERIVATIVES.md) | c9a69e1 |
@@ -616,6 +618,7 @@ R.1 与 R.2 是根目标下的兄弟研究方向：振子存在性证明不依�
 | R.2.5.8.5.4.1.50 / PROVED | 对公开 `MarkedCounts.lean` 的四个二次 pair marks 作完整支撑审计，证明它们在中央窗所有半素数上逐点为零。 | CHENFULLQUAD §1–4。四个最大乘积指数依次为 $31/100,1121/3200,387/1000,25/64$，均小于 $1$；统一结论从偶数 $N\ge6$ 成立。 |
 | R.2.5.8.5.4.1.51 / PROVED | 在公开权实际适用的平方自由中央半素数上，证明四个短带总占用至多为一，并把完整点权精确化为 $W=7-5a-4b-3c-2d$。 | CHENP2COLLAPSE §1–4。对偶数 $N\ge10$，唯一可行权值为 $2,3,4,5,7$，故原权在中央 $P_2$ 上严格为正，不能提供当前所需负抵消。 |
 | R.2.5.8.5.4.1.52 / PROVED | 用 Nagura 显式短素数区间，对每个偶数 $N\ge2502$ 构造中央素数和中央平方自由半素数，且二者四短带占用都为零。 | CHENZEROCOLLIDE §2–5。任何仅依赖 $(a,b,c,d)$ 的点权都不能逐点给两者异号；这是余项统计的无条件不可分辨定理，不声称左端 $N-m$ 为素数。 |
+| R.2.5.8.5.4.1.53 / PROVED | 将零资料碰撞推广到任意固定亚平方根截止 $N^\theta$，并证明 $\theta=1/2$ 恰为完整小因子资料逐点分离素数/合数的尖锐边界。 | CHENCUTOFFSHARP §2–5。对每个 $\theta<1/2$ 及充分大偶数都有 prime/$P_2$ 空 profile 碰撞；到 $1/2$ 则等价于完整试除，不能作为免费筛输入。 |
 
 ## 5. 暂缓节点及当前活跃节点的详细档案
 
@@ -1040,6 +1043,13 @@ $N\ge2502$，中央窗同时含一个素数和一个平方自由半素数，而�
 在固定短带上调系数，转向真正双端/双变量信息；实际 $N-p$ 素数约束仍是
 未解的二点关联，不能从本构造偷渡。
 
+**本轮续接（CHENCUTOFFSHARP）**：零占用碰撞不依赖 $29/100$ 的特定选择。
+对任意固定 $\theta<1/2$，Nagura 构造中的两个半素因子均为
+$\asymp N^{1/2}$，最终超过 $N^\theta$，故中央 prime 与 $P_2$ 的完整亚
+平方根因子 profile 同为空。$\theta=1/2$ 则由最小素因子不超过平方根而
+恰能分离所有中央合数，但这已经等价于读取目标素性。主线据此停止扩充
+单端小因子带，转向不逐点解码素性的双变量平均抵消。
+
 ## 6. 当前路径与证明依赖
 
 当前路径（breadcrumb）：
@@ -1199,6 +1209,7 @@ Last updated:
 | 2026-12-14 | v1.86 | CHENFULLQUAD 完整审计 $A^2,B\times A,C\times A,B^2$ 四个 pair marks：最大乘积指数仅 $25/64$，故全部在中央半素数层逐点为零；二次收益只能来自 $\Omega\ge3$ 校正层。 |
 | 2026-12-14 | v1.87 | CHENP2COLLAPSE 证明公开二次 Chen 权在中央平方自由 $P_2$ 上精确退化为 $W=7-5a-4b-3c-2d\in\{2,3,4,5,7\}$；原权无负半素数响应，直接移植路线关闭。 |
 | 2026-12-14 | v1.88 | CHENZEROCOLLIDE 用 Nagura 短素数区间逐偶数构造同为零短带占用的中央素数与平方自由半素数；关闭固定四短带上任意点权重设计，转向双端/双变量信息。 |
+| 2026-12-14 | v1.89 | CHENCUTOFFSHARP 将碰撞推广到全部固定 $\theta<1/2$ 的小因子 profile，并证明平方根截止是逐点素合分离的尖锐边界；停止扩充单端因子带。 |
 
 
 
