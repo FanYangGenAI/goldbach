@@ -1,4 +1,4 @@
-# Goldbach Research Tree — v1.76
+# Goldbach Research Tree — v1.77
 
 - 更新日期：2026-12-12
 - 状态：用户已确认层级编码方案；本文件为当前递归/振子研究主线的长期导航入口。
@@ -237,7 +237,8 @@ R 证明强哥德巴赫猜想 [OPEN]
                         ├── R.2.5.8.5.4.1.37 全部五因子交换端点的独立逐偶数上界 [PROVED]
                         ├── R.2.5.8.5.4.1.38 奇数因子层的精确线性筛常数上界 [PROVED]
                         ├── R.2.5.8.5.4.1.39 三因子层的完整上界与朴素 switching 障碍 [PROVED]
-                        └── R.2.5.8.5.4.1.40 三因子层对 weighted switching 文献的适用性审计 [PROVED applicability audit]
+                        ├── R.2.5.8.5.4.1.40 三因子层对 weighted switching 文献的适用性审计 [PROVED applicability audit]
+                        └── R.2.5.8.5.4.1.41 偶数因子层的总量减法障碍 [PROVED]
     └── R.2.6 低阶联合分布的非空性证书 [OPEN, PARKED]
         ├── R.2.6.1 精确低阶联合边缘推出共同幸存的抽象命题 [REFUTED]
         └── R.2.6.2 反模型阶数可增长至 c log log z [PROVED]
@@ -328,6 +329,7 @@ R.1 与 R.2 是根目标下的兄弟研究方向：振子存在性证明不依�
 | CHENODDGLOBAL | [奇数因子层的精确线性筛常数上界](chen_odd_layers_sharp_sieve_bound.md) · [有向舍入复算](chen_odd_layers_global_bound.py) | 本次提交 |
 | CHENV3SWITCH1 | [三因子层的完整上界与朴素 switching 障碍](chen_v3_naive_switching_barrier.md) · [有理复算](chen_v3_naive_switching_audit.py) | 本次提交 |
 | CHENV3SWITCHLIT | [三因子层对 weighted switching 文献的适用性审计](chen_v3_switching_literature_audit.md) | 本次提交 |
+| CHENEVENSUB | [偶数因子层的总量减法障碍](chen_even_layers_subtraction_barrier.md) · [有向积分复算](chen_even_layers_subtraction_audit.py) | 本次提交 |
 | ROUGHSHIFT | [合数端点与短位移](goldbach_rough_shifts.md) · [复算](goldbach_audit.py) | 69a796d |
 | ENERGY | [SMOOTH_OSCILLATOR_DERIVATIVE_ENERGY.md](SMOOTH_OSCILLATOR_DERIVATIVE_ENERGY.md) | 893341b |
 | CURV | [SMOOTH_OSCILLATOR_POINTWISE_DERIVATIVES.md](SMOOTH_OSCILLATOR_POINTWISE_DERIVATIVES.md) | c9a69e1 |
@@ -580,6 +582,7 @@ R.1 与 R.2 是根目标下的兄弟研究方向：振子存在性证明不依�
 | R.2.5.8.5.4.1.38 / PROVED | 认证实际线性筛常数 $C_b<6.109101$，改进完整五因子界为 $V_5<0.005343D_N$，并得完整三因子界 $V_3<4.1767D_N$。 | CHENODDGLOBAL §1–4。均为逐偶数独立上界；$V_3$ 常数仍过大，指向保留两素因子结构的 switching。 |
 | R.2.5.8.5.4.1.39 / PROVED | 由 $V_3\le V$ 改进完整界为 $V_3<2.163614D_N$；证明抽出 $q$ 最小因子后的一维 switching 在 $\rho<1/6$ 逐纤维更差，在 $\rho\ge1/6$ 无剩余筛水平。 | CHENV3SWITCH1 §1–4。逐偶数独立上界及路线关闭；下一步需真正双线性 switching 或偶数层联合下界。 |
 | R.2.5.8.5.4.1.40 / PROVED applicability audit | Matomäki--Zuniga-Alterman 的框架检测 $(p,P_3)$，并将切换后序列的分布 A4 及主项比较 A5 作为独立假设；当前两个 $P_3$ 边缘水平不能推出这些条件。 | CHENV3SWITCHLIT §1–5。直接移植会把目标双端相关作为 A4 假设而循环论证；需新证固定 $r$ 块的双线性色散。 |
+| R.2.5.8.5.4.1.41 / PROVED | 证明交换总量 $V>1.4996D_N$，但素数端点层现有上界 $B<2.163614D_N$ 已大于该下界，故由 $V-B-V_3-V_5$ 直接推出偶数层下界失败。 | CHENEVENSUB §1–5。逐偶数独立常数；需改进 $B,V_3$ 或直接构造偶数奇偶偏向下筛。 |
 
 ## 5. 暂缓节点及当前活跃节点的详细档案
 
@@ -928,6 +931,10 @@ $V_3<2.163614D_N$；抽出 $q$ 最小因子后的一维 switching 在低 $\rho$
 序列另有 A4 分布和 A5 主项比较；当前两个 $P_3$ 边缘水平不推出这些条件。
 直接套用会循环论证，下一步须新证固定 $r$ 块的双线性色散或转向偶数层。
 
+**本轮续接（CHENEVENSUB）**：交换总量有逐偶数下界 $V>1.4996D_N$，
+但素数端点层上界 $B<2.163614D_N$ 已耗尽全部余量；由
+$V-B-V_3-V_5$ 直接下界偶数层失败。需奇偶偏向权或新双端相关输入。
+
 ## 6. 当前路径与证明依赖
 
 当前路径（breadcrumb）：
@@ -1075,6 +1082,7 @@ Last updated:
 | 2026-12-13 | v1.74 | CHENODDGLOBAL 认证 $s=87/16$ 处精确线性筛上函数，改进 $V_5<0.005343D_N$，并得 $V_3<4.1767D_N$；主攻点转为保留双端少因子结构的 switching。 |
 | 2026-12-13 | v1.75 | CHENV3SWITCH1 由交换集合总上界改进 $V_3<2.163614D_N$，并定量关闭抽出最小因子后再作一维线性筛的朴素 switching。 |
 | 2026-12-13 | v1.76 | CHENV3SWITCHLIT 核对 weighted switching 的 A1--A5：现有边缘分布只对应 A1，当前切换后 $P_3$ 序列的 A4/A5 未证，直接引用会循环论证。 |
+| 2026-12-13 | v1.77 | CHENEVENSUB 证明交换总量正下界 $V>1.4996D_N$，并量化素数层上界已耗尽余量，关闭用总量减去坏层直接获得 $V_2+V_4$ 下界的路线。 |
 
 
 
