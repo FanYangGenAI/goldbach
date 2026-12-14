@@ -59,6 +59,12 @@ int main(int argc, char** argv) {
     int max_sector_relaxed_gap_n = 0, min_sector_relaxed_gap_n = 0;
     long long sector_relaxed_successes = 0;
     long long endpoint_layer_mismatches = 0;
+    long long combined_identity_mismatches = 0;
+    long long combined_target_successes = 0;
+    long double combined_min_ratio = 1e100L;
+    long double combined_max_ratio = -1e100L;
+    int combined_min_n = 0, combined_max_n = 0;
+    std::array<long double, 4> combined_min_parts{}, combined_max_parts{};
     int first = start + (start & 1);
     vector<int> targets;
     if (!sample_count) {
@@ -84,7 +90,8 @@ int main(int argc, char** argv) {
         long long twice_h1g = 0, twice_h1g_trunc = 0, h2g = 0;
         long long gold = 0;
         long long twice_h1lambda_trunc = 0, h2lambda = 0;
-        long long e0 = 0, e1 = 0, vplus = 0, vminus = 0;
+        long long e0 = 0, e1 = 0, b_count = 0;
+        long long vplus = 0, vminus = 0;
         std::array<long long, 6> endpoint_layers{};
         constexpr int sector_bins = 64;
         std::array<long long, sector_bins> sector_c{};
@@ -130,6 +137,7 @@ int main(int argc, char** argv) {
                     h2g += unitary[p];
                     int lambda_p = (bigomega[p] & 1) ? -1 : 1;
                     h2lambda += lambda_p;
+                    if (prime[p]) ++b_count;
                     if (!prime[p] && lambda_p > 0) {
                         ++vplus;
                         --sector_c[sector_index(r)];
@@ -163,6 +171,30 @@ int main(int argc, char** argv) {
             if (r > 2) singular *= (long double)(r - 1) / (r - 2);
         }
         long double dn = singular * n / (5.0L * std::log((long double)n) * std::log((long double)n));
+        const long long combined =
+            2 * e0 + e1 + b_count + 2 * endpoint_layers[3];
+        const long long exchange_total = b_count + endpoint_layers[2] +
+            endpoint_layers[3] + endpoint_layers[4] + endpoint_layers[5];
+        if (2 * e0 + e1 - endpoint_layers[2] - endpoint_layers[4] +
+                endpoint_layers[3] + endpoint_layers[5] !=
+            combined + 2 * endpoint_layers[5] - exchange_total)
+            ++combined_identity_mismatches;
+        const long double combined_ratio = combined / dn;
+        const std::array<long double, 4> combined_parts = {
+            2.0L * e0 / dn, (long double)e1 / dn,
+            (long double)b_count / dn,
+            2.0L * endpoint_layers[3] / dn};
+        if (combined_ratio < combined_min_ratio) {
+            combined_min_ratio = combined_ratio;
+            combined_min_n = n;
+            combined_min_parts = combined_parts;
+        }
+        if (combined_ratio > combined_max_ratio) {
+            combined_max_ratio = combined_ratio;
+            combined_max_n = n;
+            combined_max_parts = combined_parts;
+        }
+        if (combined_ratio <= 2.2088L) ++combined_target_successes;
         // Upper enclosure of K(t)=A-J+t(J-4*beta).  Hence if even
         // max_t (K_upper(t)D-Q_t) is negative, no t in [0,1/2]
         // works for this finite target within the current family.
@@ -265,5 +297,22 @@ int main(int argc, char** argv) {
          << "sector_relaxed_successes " << sector_relaxed_successes
          << " of " << total << "\n"
          << "endpoint_layer_mismatches " << endpoint_layer_mismatches
-         << "\n";
+         << "\n"
+         << "combined_target_ratio_range " << (double)combined_min_ratio
+         << " " << combined_min_n << " " << (double)combined_max_ratio
+         << " " << combined_max_n << "\n"
+         << "combined_min_parts_2E0_E1_B_2V3 "
+         << (double)combined_min_parts[0] << " "
+         << (double)combined_min_parts[1] << " "
+         << (double)combined_min_parts[2] << " "
+         << (double)combined_min_parts[3] << "\n"
+         << "combined_max_parts_2E0_E1_B_2V3 "
+         << (double)combined_max_parts[0] << " "
+         << (double)combined_max_parts[1] << " "
+         << (double)combined_max_parts[2] << " "
+         << (double)combined_max_parts[3] << "\n"
+         << "combined_target_successes " << combined_target_successes
+         << " of " << total << "\n"
+         << "combined_identity_mismatches "
+         << combined_identity_mismatches << "\n";
 }
