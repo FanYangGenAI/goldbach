@@ -1,6 +1,6 @@
-# Goldbach Research Tree — v1.79
+# Goldbach Research Tree — v1.80
 
-- 更新日期：2026-12-12
+- 更新日期：2026-12-14
 - 状态：用户已确认层级编码方案；本文件为当前递归/振子研究主线的长期导航入口。
 - 当前焦点：**R.2.5.8.5.4.1 — 按最小素因子统计合数端点**
 - 根目标：**R — 证明强哥德巴赫猜想**
@@ -240,7 +240,8 @@ R 证明强哥德巴赫猜想 [OPEN]
                         ├── R.2.5.8.5.4.1.40 三因子层对 weighted switching 文献的适用性审计 [PROVED applicability audit]
                         ├── R.2.5.8.5.4.1.41 偶数因子层的总量减法障碍 [PROVED]
                         ├── R.2.5.8.5.4.1.42 消去偶数层后的联合端点充分目标 [PROVED equivalence / CONDITIONAL target]
-                        └── R.2.5.8.5.4.1.43 联合端点充分目标的有限审计 [EXPERIMENT]
+                        ├── R.2.5.8.5.4.1.43 联合端点充分目标的有限审计 [EXPERIMENT]
+                        └── R.2.5.8.5.4.1.44 半素数端点的条件性主常数障碍 [CONDITIONAL theorem]
     └── R.2.6 低阶联合分布的非空性证书 [OPEN, PARKED]
         ├── R.2.6.1 精确低阶联合边缘推出共同幸存的抽象命题 [REFUTED]
         └── R.2.6.2 反模型阶数可增长至 c log log z [PROVED]
@@ -334,6 +335,7 @@ R.1 与 R.2 是根目标下的兄弟研究方向：振子存在性证明不依�
 | CHENEVENSUB | [偶数因子层的总量减法障碍](chen_even_layers_subtraction_barrier.md) · [有向积分复算](chen_even_layers_subtraction_audit.py) | 本次提交 |
 | CHENCOMBINED | [消去偶数层后的联合端点充分目标](chen_combined_endpoint_target.md) · [有理预算复算](chen_combined_endpoint_target.py) | 本次提交 |
 | CHENCOMBINEDAUDIT | [联合端点充分目标的有限审计](chen_combined_target_finite_audit.md) · [复算程序](unitary_signed_sum_audit.cpp) | 本次提交 |
+| CHENSEMIHL | [半素数端点的条件性主常数障碍](chen_semiprime_hl_barrier.md) · [有理常数认证](chen_semiprime_hl_barrier.py) | 本次提交 |
 | ROUGHSHIFT | [合数端点与短位移](goldbach_rough_shifts.md) · [复算](goldbach_audit.py) | 69a796d |
 | ENERGY | [SMOOTH_OSCILLATOR_DERIVATIVE_ENERGY.md](SMOOTH_OSCILLATOR_DERIVATIVE_ENERGY.md) | 893341b |
 | CURV | [SMOOTH_OSCILLATOR_POINTWISE_DERIVATIVES.md](SMOOTH_OSCILLATOR_POINTWISE_DERIVATIVES.md) | c9a69e1 |
@@ -589,6 +591,7 @@ R.1 与 R.2 是根目标下的兄弟研究方向：振子存在性证明不依�
 | R.2.5.8.5.4.1.41 / PROVED | 证明交换总量 $V>1.4996D_N$，但素数端点层现有上界 $B<2.163614D_N$ 已大于该下界，故由 $V-B-V_3-V_5$ 直接推出偶数层下界失败。 | CHENEVENSUB §1–5。逐偶数独立常数；需改进 $B,V_3$ 或直接构造偶数奇偶偏向下筛。 |
 | R.2.5.8.5.4.1.42 / PROVED equivalence, CONDITIONAL target | 精确消去偶数层，得到 $2Q_N=2E_0+E_1+B+2V_3+2V_5-V$；结合已证 $V,V_5$ 界，将充分目标压成 $2E_0+E_1+B+2V_3\le2.2088D_N$。 | CHENCOMBINED §1–4。等价式与 $0.000114D_N$ 预算严格；联合上界本身仍 OPEN。单独 $V_3$ 常数至少需降至 $1.1044$ 以下。 |
 | R.2.5.8.5.4.1.43 / EXPERIMENT | 精确枚举联合目标的四项，检验 $\mathcal C_N\le2.2088D_N$ 的有限行为。 | CHENCOMBINEDAUDIT §1–3。$[10^6,10^7]$ 固定种子 500 个样本全部失败，范围 $[2.408133,3.890452]$；三类恒等式 mismatch 均为零。有限数据不反驳渐近命题，但显示质量主要来自 $2E_0+E_1$。 |
+| R.2.5.8.5.4.1.44 / CONDITIONAL theorem | 在显式平均二线性 Hardy--Littlewood 假设 (HL2) 下，证明 $2E_0+E_1\sim\log(79/4)D_N$，故联合目标最终必失败。 | CHENSEMIHL §1–4。常数及 $>0.774D_N$ 缺口由有理级数认证；(HL2) 不是现有 BV/线性筛结论，不能当作无条件输入，也不推出本项目已证明。 |
 
 ## 5. 暂缓节点及当前活跃节点的详细档案
 
@@ -953,6 +956,12 @@ $2.408133D_N$ 中 $2E_0+E_1$ 已占 $2.184791D_N$。这不是渐近反例，但
 否定了“只需继续压低 $V_3$”的经验依据；下一步须改造半素数层系数或
 恢复带符号抵消，而非分别上界四个非负层。
 
+**本轮续接（CHENSEMIHL）**：在明确的平均二线性 Hardy--Littlewood
+假设下，$2E_0+E_1\sim\log(79/4)D_N>2.9828D_N$，尚未加入非负的
+$B+2V_3$ 就已超过 $2.2088D_N$ 预算。该结论是条件性的，但与有限数据
+共同关闭了“分别上界四个非负层”作为主线；返回权设计层，要求保留
+半素数层与偶数因子层之间的符号抵消。
+
 ## 6. 当前路径与证明依赖
 
 当前路径（breadcrumb）：
@@ -1103,6 +1112,7 @@ Last updated:
 | 2026-12-13 | v1.77 | CHENEVENSUB 证明交换总量正下界 $V>1.4996D_N$，并量化素数层上界已耗尽余量，关闭用总量减去坏层直接获得 $V_2+V_4$ 下界的路线。 |
 | 2026-12-13 | v1.78 | CHENCOMBINED 精确消去偶数层，将剩余证明压成联合上界 $2E_0+E_1+B+2V_3\le2.2088D_N$；预算余量 $0.000114D_N$。 |
 | 2026-12-13 | v1.79 | CHENCOMBINEDAUDIT 精确复算联合目标；最高尺度 500 个固定样本全部失败，且主要质量来自 $2E_0+E_1$，故停止把单独改进 $V_3$ 作为下一主攻。 |
+| 2026-12-14 | v1.80 | CHENSEMIHL 在显式 (HL2) 假设下算得 $2E_0+E_1\sim\log(79/4)D_N>2.9828D_N$，条件性关闭联合非负逐层上界，主线返回保留符号抵消的权设计。 |
 
 
 
